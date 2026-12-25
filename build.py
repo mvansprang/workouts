@@ -464,10 +464,14 @@ def main():
     works = [load(p) for p in sorted((CONTENT / "workouts").glob("*/*.md"))]
     libs = [load(p) for p in sorted((CONTENT / "instructions").glob("*/*.md"))]
     cues = load_cues()
+    cname = OUT / "CNAME"  # the custom domain, written by GitHub Pages: keep it
+    domain = cname.read_text() if cname.exists() else None
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / ".nojekyll").touch()
+    if domain:
+        cname.write_text(domain)
     for w in works:
         write(f'{w["sport"]}/{w["slug"]}.html', workout_page(w, cues))
     for w in libs:
