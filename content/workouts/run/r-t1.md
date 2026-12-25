@@ -1,50 +1,33 @@
 id: R-T1
 title: Cruise intervals
 sport: run
+group: Threshold
 summary: Controlled five-minute runs at threshold pace, with short jogs to keep them even.
-effort: RPE 6–7 out of 10
+effort: RPE 6–7
 
 ## L1 Beginner: 3 × 5 min
-warmup 10m 70-85% | Easy jog, building
-free 4m | Drills: leg swings, A-skips, high knees, butt kicks
-repeat 3
-steady 15s 115-120% | Stride: fast but relaxed
-steady 40s 65-75% | Walk or easy jog
-end
-steady 2m 75-80% | Easy jog
+@wu-run-l1
 repeat 3
 steady 5m 98-102% | Threshold
-~steady 90s 65-75% | Easy jog
+~easy 90s 65-75% | Easy jog
 end
-cooldown 10m 75-65% | Easy jog or walk
+@cd-run-l1
 
 ## L2 Intermediate: 4 × 5 min
-warmup 15m 70-85% | Easy jog, building
-free 5m | Drills: leg swings, A-skips, high knees, butt kicks
-repeat 4
-steady 20s 115-120% | Stride: fast but relaxed
-steady 40s 65-75% | Walk or easy jog
-end
-steady 2m 75-80% | Easy jog
+@wu-run
 repeat 4
 steady 5m 98-102% | Threshold
-~steady 90s 65-75% | Easy jog
+~easy 90s 65-75% | Easy jog
 end
-cooldown 10m 75-65% | Easy jog
+@cd-run
 
 ## L3 Advanced: 6 × 5 min
-warmup 15m 70-85% | Easy jog, building
-free 5m | Drills: leg swings, A-skips, high knees, butt kicks
-repeat 4
-steady 20s 115-120% | Stride: fast but relaxed
-steady 40s 65-75% | Walk or easy jog
-end
-steady 2m 75-80% | Easy jog
+@wu-run
 repeat 6
 steady 5m 98-102% | Threshold
-~steady 60s 65-75% | Easy jog
+~easy 60s 65-75% | Easy jog
 end
-cooldown 10m 75-65% | Easy jog
+@cd-run
 
 ## How it should feel
 - Hard but controlled. You can say a few words, not a full sentence.

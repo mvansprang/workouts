@@ -47,7 +47,15 @@ b{font-weight:600}ol,ul{margin:0;padding:0}
 .home h1{padding-block:40px 24px}.list{display:grid;gap:8px;padding-bottom:48px}
 .list a{display:grid;gap:2px;padding:18px 20px;background:var(--field);color:#fff;text-decoration:none;border-radius:4px}
 .list b{font:600 32px/1.05 "Barlow Condensed",sans-serif}.list em{font-style:normal}
-.home h2{margin-top:0}
+.crumb{display:flex;flex-wrap:wrap;gap:0 16px}.crumb a{padding-block:0}
+.for{margin:0 0 12px}
+.part{font:600 24px/1.1 "Barlow Condensed",sans-serif;padding:22px 0 8px;border-bottom:1px solid var(--rule)}
+.home h1{padding-bottom:0}.home h2{margin:28px 0 12px}.home .list{padding-bottom:0}.home main{padding-bottom:48px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.idx{padding-bottom:48px}.idx h3{font-size:18px;font-weight:600;margin:24px 0 0;color:var(--mark)}
+.rows{list-style:none}.rows a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:13px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.rows b{font-size:18px}.rows a:hover b{color:var(--mark)}.rows .id,.rows .s{color:var(--soft)}.rows .s{grid-column:1/-1;font-size:16px}
+.cols a{color:var(--mark)}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 nav a{color:#fff;text-decoration:none;border:1.5px solid #fff;border-radius:4px;padding:9px 12px;font-size:16px}
 html{scroll-padding-top:12px}

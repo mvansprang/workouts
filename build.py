@@ -1,15 +1,49 @@
 #!/usr/bin/env python3
-"""Builds docs/ from content/*.md. Standard library only. Format: see README.md."""
-import html, pathlib, re, shutil
+"""Builds the website in docs/ from content/. Standard library only. Format: see README.md."""
+import html
+import pathlib
+import re
+import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
 OUT = ROOT / "docs"
 SPORTS = {"bike": "Bike", "run": "Run", "swim": "Swim", "strength": "Strength"}
-TEXT = {
-    "en": {"all": "All workouts", "find": "Go to", "n": "exercises", "swim": "drills",
-           "foot": "Follow your coach's plan if it differs from this page."},
+# Order of the headings on each sport page. "A / B" puts B under the larger heading A.
+GROUPS = {
+    "bike": ["Triathlon / Threshold", "Triathlon / VO2max", "Triathlon / Sprint", "Triathlon / Endurance and technique",
+             "Cycling / Threshold", "Cycling / VO2max", "Cycling / Sprint", "Cycling / Durability",
+             "Cycling / Endurance and special sessions", "Road racing", "Gravel racing", "Beach racing"],
+    "run": ["Threshold", "VO2max", "Speed", "Run off the bike"],
+    "swim": ["Threshold (CSS)", "Fast (VO2max and sprint)", "Endurance and technique"],
+    "strength": [f"{p} / {g}" for p in ("Triathlon", "Cycling") for g in (
+        "Foundation (weeks 1–4)", "Base strength (weeks 5–10)", "Max strength (weeks 11–18)",
+        "Strength and power (weeks 19–26)", "Race season (once a week)")],
+}
+# Pages that moved: old address -> new address. Links in TrainingPeaks keep working.
+MOVED = {
+    "c-t2.html": "bike/c-t2.html", "r-t1.html": "run/r-t1.html", "str-0a.html": "strength/str-0a.html",
+    "swim-drills.html": "instructions/swim/swim-drills.html", "plyometrics.html": "instructions/strength/plyometrics.html",
+}
+ANCHORS = {
+    "ftp": ("Your FTP in watts", "numeric", "e.g. 220", "FTP"),
+    "pace": ("Your threshold pace per km", "text", "e.g. 5:30", "threshold pace"),
+    "css": ("Your CSS per 100 m", "text", "e.g. 1:50", "CSS"),
 }
 esc = html.escape
+
+
+# ------------------------------------------------------------------ reading ----
+def read(path):
+    """Text of a content file, with every '@name' line replaced by content/shared/name.md."""
+    text = path.read_text(encoding="utf-8")
+    return re.sub(r"^@([\w-]+)$", lambda m: (CONTENT / "shared" / f"{m[1]}.md").read_text(encoding="utf-8").strip(),
+                  text, flags=re.M)
+
+
+def load_cues():
+    rows = (CONTENT / "shared" / "cues.txt").read_text(encoding="utf-8").strip().splitlines()
+    return dict([c.strip() for c in r.split("|", 1)] for r in rows)
 
 
 def secs(t):
@@ -20,34 +54,35 @@ def secs(t):
     return h * 3600 + mi * 60 + s
 
 
-def dur(s):
-    if s < 60 or s == 90:
-        return f"{s} s"
-    return f"{s // 60} min" + (f" {s % 60} s" if s % 60 else "")
-
-
-def total(s):
-    m = round(s / 60)
-    return f"{m // 60} h {m % 60:02d}" if m >= 60 else f"{m} min"
-
-
-def parse_steps(lines):
-    """Tree of steps; a repeat is {'n': times, 'kids': [...]}."""
+def parse_steps(lines, sport):
+    """Tree of steps; a repeat is {'n': times, 'kids': [...]}, a heading {'head': text}."""
     root = []
     stack = [root]
     for raw in lines:
         body, _, note = (x.strip() for x in raw.partition("|"))
         skip = body.startswith("~")
-        tok = body.lstrip("~").split()
+        text = re.search(r'"([^"]+)"', body)
+        tok = re.sub(r'"[^"]*"', "", body).lstrip("~").split()
         if tok[0] == "repeat":
             node = {"n": int(tok[1]), "kids": []}
             stack[-1].append(node)
             stack.append(node["kids"])
         elif tok[0] == "end":
             stack.pop()
-        elif tok[0] in ("warmup", "cooldown", "steady", "free"):
+        elif tok[0] == "head":
+            stack[-1].append({"head": note})
+        elif tok[0] in ("warmup", "cooldown", "steady", "easy", "work", "free", "rest", "max"):
             p = [int(x) for x in tok[2].rstrip("%").split("-")] if len(tok) > 2 else None
-            stack[-1].append({"kind": tok[0], "s": secs(tok[1]), "p": p, "note": note, "skip": skip})
+            step = {"kind": tok[0], "p": p, "note": note, "skip": skip, "text": text and text[1],
+                    "ref": "ftp" if sport == "bike" or "ftp" in tok[3:] else "pace"}
+            if m := re.fullmatch(r"(\d+)mtr", tok[1]):
+                # distance: time is only an estimate for the chart, at a threshold pace of 5:00/km
+                step |= {"dist": int(m[1]), "s": int(m[1]) * 0.3 / (sum(p) / len(p) / 100)}
+            else:
+                step["s"] = secs(tok[1])
+            if not p and tok[0] not in ("free", "rest", "max"):
+                raise ValueError(f"step without target: {raw}")
+            stack[-1].append(step)
         else:
             raise ValueError(f"bad step: {raw}")
     if len(stack) != 1:
@@ -58,28 +93,75 @@ def parse_steps(lines):
 def flatten(tree):
     out = []
     for x in tree:
-        if "n" not in x:
+        if "n" in x:
+            for i in range(x["n"]):
+                last = i == x["n"] - 1
+                out += flatten([k for k in x["kids"] if not (last and k.get("skip"))])
+        elif "head" not in x:
             out.append(x)
-            continue
-        for i in range(x["n"]):
-            last = i == x["n"] - 1
-            out += flatten([k for k in x["kids"] if not (last and k.get("skip"))])
     return out
 
 
+def load(path):
+    first, _, rest = read(path).partition("\n\n")
+    w = {k.strip(): v.strip() for k, v in (l.split(":", 1) for l in first.splitlines())}
+    if w["sport"] not in SPORTS or path.parent.name != w["sport"]:
+        raise ValueError(f"{path}: sport does not match the folder")
+    w |= {"slug": path.stem, "levels": [], "exercises": None, "text": [], "body": rest}
+    if w.get("kind") == "library":
+        return w
+    if w["group"] not in GROUPS[w["sport"]]:
+        raise ValueError(f"{path}: unknown group {w['group']}")
+    for s in re.split(r"^## ", rest, flags=re.M)[1:]:
+        title, _, body = s.partition("\n")
+        lines = [l.strip() for l in body.splitlines() if l.strip()]
+        if m := re.fullmatch(r"L(\d)(?:-L(\d))? ([\w ]+): (.+)", title.strip()):
+            keys = " ".join(f"l{i}" for i in range(int(m[1]), int(m[2] or m[1]) + 1))
+            data = [[c.strip() for c in l.split("|")] for l in lines] if w["sport"] == "swim" else parse_steps(lines, w["sport"])
+            w["levels"].append({"keys": keys, "name": m[3], "dose": m[4], "data": data})
+        elif title.startswith("Exercises:"):
+            w["exercises"] = (title.split(":", 1)[1].strip(), [[c.strip() for c in l.split("|")] for l in lines])
+        else:
+            w["text"].append((title.strip(), lines))
+    if not w["levels"] and not w["exercises"]:
+        raise ValueError(f"{path}: no levels or exercises")
+    return w
+
+
+# ------------------------------------------------------------------ writing ----
+def dur(x):
+    if "dist" in x:
+        return f'{x["dist"]} m'
+    s = x["s"]
+    if s < 60 or s == 90:
+        return f"{s} s"
+    h, m, r = s // 3600, s % 3600 // 60, s % 60
+    return " ".join(([f"{h} h"] if h else []) + ([f"{m} min"] if m else []) + ([f"{r} s"] if r else []))
+
+
+def total(s):
+    m = round(s / 60)
+    return f"{m // 60} h {m % 60:02d}" if m >= 60 else f"{m} min"
+
+
 def is_hard(x):
-    return x["p"] is not None and x["kind"] == "steady" and min(x["p"]) >= 91
+    if x["kind"] in ("max", "work"):
+        return True
+    return x["kind"] == "steady" and sum(x["p"]) / len(x["p"]) >= (76 if x["ref"] == "ftp" else 88)
 
 
 def chart(segs, label):
     W, H, top = 1000, 260, 130
     tot, x, bars = sum(s["s"] for s in segs), 0, []
-    y = lambda p: H - p / top * H
+
+    def y(p):
+        return H - min(p, top) / top * H
+
     for s in segs:
         w = s["s"] / tot * W
-        p = s["p"] or [40]
+        p = s["p"] or {"max": [top], "rest": [12]}.get(s["kind"], [40])
         a, b = (p[0], p[-1]) if s["kind"] in ("warmup", "cooldown") else (sum(p) / len(p),) * 2
-        cls = "hard" if is_hard(s) else "free" if s["p"] is None else "easy"
+        cls = "hard" if is_hard(s) else "easy" if s["p"] else "free"
         g = min(1.5, w * .15)
         bars.append(f'<path class="{cls}" d="M{x + g:.1f} {H}V{y(a):.1f}L{x + w - g:.1f} {y(b):.1f}V{H}z"/>')
         x += w
@@ -87,170 +169,249 @@ def chart(segs, label):
             + "".join(bars) + f'<path class="line" d="M0 {y(100):.1f}H{W}"/></svg>')
 
 
-def target(p, sport):
-    if p is None:
+def cell(text, ref="", key="", data=""):
+    mine = f'<b class="mine" data-k="{key}" data-p="{data}"></b>' if data else ""
+    return f'<span class="t">{mine}<span class="pct">{esc(text)}{f" <span class=ref>{ref}</span>" if ref else ""}</span></span>'
+
+
+def target(x):
+    if x["text"]:
+        return cell(x["text"])
+    if x["kind"] == "max":
+        return cell("All-out")
+    if x["p"] is None:
         return ""
-    ref = "FTP" if sport == "bike" else "threshold pace"
-    join = "–"
-    txt = join.join(str(v) for v in p)
-    return (f'<span class="t"><b class="mine" data-p="{",".join(map(str, p))}"></b>'
-            f'<span class="pct">{txt} % <span class="ref">{ref}</span></span></span>')
+    return cell("–".join(map(str, x["p"])) + " %", ANCHORS[x["ref"]][3], x["ref"], ",".join(map(str, x["p"])))
 
 
-def steps_html(tree, sport):
+def steps_html(tree):
     out = []
     for x in tree:
         if "n" in x:
-            out.append(f'<li class="rep"><p class="times">{x["n"]} times</p><ol>{steps_html(x["kids"], sport)}</ol></li>')
+            out.append(f'<li class="rep"><p class="times">{x["n"]} times</p><ol>{steps_html(x["kids"])}</ol></li>')
+        elif "head" in x:
+            out.append(f'<li class="part">{esc(x["head"])}</li>')
         else:
             note = x["note"] + (" (not after the last one)" if x["skip"] else "")
-            out.append(f'<li class="step{" hard" if is_hard(x) else ""}"><b class="d">{dur(x["s"])}</b>'
-                       f'<span class="n">{esc(note)}</span>{target(x["p"], sport)}</li>')
+            out.append(f'<li class="step{" hard" if is_hard(x) else ""}"><b class="d">{dur(x)}</b>'
+                       f'<span class="n">{esc(note)}</span>{target(x)}</li>')
     return "".join(out)
 
 
-def load(path):
-    src = path.read_text(encoding="utf-8")
-    first, _, rest = src.partition("\n\n")
-    head, *secs_ = re.split(r"^## ", src, flags=re.M)
-    if re.search(r"^kind: library$", first, re.M):
-        head = first
-    w = {k.strip(): v.strip() for k, v in (l.split(":", 1) for l in head.strip().splitlines())}
-    if w["sport"] not in SPORTS:
-        raise ValueError(f"{path.name}: unknown sport")
-    w |= {"slug": path.stem, "lang": w.get("lang", "en")}
-    if w.get("kind") == "library":
-        w["body"] = rest
-        return w
-    w |= { "levels": [], "exercises": None, "text": []}
-    for s in secs_:
-        title, _, body = s.partition("\n")
-        lines = [l for l in body.strip().splitlines() if l.strip()]
-        if m := re.fullmatch(r"(L[123]) (\w+): (.+)", title.strip()):
-            tree = parse_steps(lines)
-            w["levels"].append((m[1].lower(), m[2], m[3], tree, flatten(tree)))
-        elif title.startswith("Exercises:"):
-            w["exercises"] = (title.split(":", 1)[1].strip(), [[c.strip() for c in l.split("|")] for l in lines])
-        else:
-            w["text"].append((title.strip(), lines))
-    return w
+def swim_target(t):
+    m = re.fullmatch(r"CSS(?: ([+-]\d+)\.\.([+-]?\d+))?", t)
+    if not m:
+        return cell(t)
+    if not m[1]:
+        return cell("CSS pace", "", "css", "0")
+    a, b = int(m[1]), int(m[2])
+    sign = "+" if m[1][0] == "+" else "−"
+    return cell(f"CSS {sign} {abs(a)}–{abs(b)} s", "", "css", f"{a},{b}")
 
 
-def links(text):
+def swim_html(rows):
     out = []
-    for name, url in re.findall(r"\[([^\]]+)\]\((https://[^)\s]+)\)", text):
-        out.append(f'<a href="{esc(url)}">{esc(name)}</a>')
-    if not out:
-        raise ValueError(f"no link in: {text}")
+    for dose, note, tgt in rows:
+        hard = tgt not in ("Easy", "Up to CSS") and "+8" not in tgt
+        out.append(f'<li class="step{" hard" if hard else ""}"><b class="d">{esc(dose)}</b><span class="n">{esc(note)}</span>{swim_target(tgt)}</li>')
     return "".join(out)
+
+
+def swim_metres(rows):
+    n = 0
+    for dose, *_ in rows:
+        m = re.fullmatch(r"(?:(\d+) × )?(\d+) m", dose)
+        n += int(m[1] or 1) * int(m[2])
+    return n
+
+
+def inline(text):
+    """Escaped text; [name](address) becomes a link."""
+    out, pos = [], 0
+    for m in re.finditer(r"\[([^\]]+)\]\(((?:https://|\.\./)[^)\s]+)\)", text):
+        out += [esc(text[pos:m.start()]), f'<a href="{esc(m[2])}">{esc(m[1])}</a>']
+        pos = m.end()
+    return "".join(out) + esc(text[pos:])
+
+
+def shell(title, desc, cls, body, up, script=False):
+    js = f'<script src="{up}assets/page.js"></script>' if script else ""
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="{up}assets/style.css"></head>
+<body class="{cls}">{body}{js}</body></html>
+"""
+
+
+def top(up, right, sport=None):
+    crumb = f'<a href="{up}index.html">All sports</a>' + (f'<a href="{up}{sport}/index.html">{SPORTS[sport]} workouts</a>' if sport else "")
+    return f'<p class="top"><span class="crumb">{crumb}</span><span>{esc(right)}</span></p>'
+
+
+def workout_page(w, cues):
+    sport, lv, up = w["sport"], w["levels"], "../"
+    b = [f'<header class="band"><div class="in">{top(up, w["id"], sport)}<h1>{esc(w["title"])}</h1><p class="sum">{esc(w["summary"])}</p>']
+    used = set()
+    if lv:
+        if len(lv) > 1:
+            b.append('<div class="tabs" role="group" aria-label="Your level">' + "".join(
+                f'<button type="button" data-l="{v["keys"]}" aria-pressed="{str(i == 0).lower()}">{esc(v["name"])}</button>'
+                for i, v in enumerate(lv)) + "</div>")
+        else:
+            b.append(f'<p class="for">Level: {esc(lv[0]["name"].lower())}</p>')
+        for i, v in enumerate(lv):
+            b.append(f'<div class="lv" data-l="{v["keys"]}"{" hidden" if i else ""}><p class="dose">{esc(v["dose"])}</p>')
+            if sport == "swim":
+                used.add("css")
+                b.append(f'<p class="facts">{swim_metres(v["data"])} m in total · {esc(w["effort"])}</p></div>')
+                continue
+            segs = flatten(v["data"])
+            refs = {s["ref"] for s in segs if s["p"] and not s["text"]}
+            used |= refs
+            about = "About " if any("dist" in s for s in segs) else ""
+            line = " and ".join(ANCHORS[r][3] for r in ("ftp", "pace") if r in refs) or ANCHORS["ftp" if sport == "bike" else "pace"][3]
+            b.append(f'<p class="facts">{about}{total(sum(s["s"] for s in segs))} in total · {esc(w["effort"])}</p>'
+                     f'{chart(segs, v["dose"] + ". Bars show how hard each part is.")}<p class="cap">The dashed line is your {line}.</p></div>')
+    else:
+        rule, ex = w["exercises"]
+        b.append(f'<p class="dose">{len(ex)} exercises</p><p class="facts">About {esc(w["time"])} · {esc(w["effort"])}</p>')
+    b.append('</div></header><main class="in">')
+    if lv:
+        if used:
+            b.append('<section class="me">')
+            for k in ANCHORS:
+                if k in used:
+                    label, mode, hint, _ = ANCHORS[k]
+                    b.append(f'<label for="anchor-{k}">{label}</label><input id="anchor-{k}" data-k="{k}" inputmode="{mode}" autocomplete="off" placeholder="{hint}">')
+            b.append('<p id="hint" aria-live="polite">Fill this in to see your own targets. It stays on this device.</p></section>')
+        b.append("<h2>What to do</h2>")
+        for i, v in enumerate(lv):
+            inner = swim_html(v["data"]) if sport == "swim" else steps_html(v["data"])
+            b.append(f'<ol class="lv steps" data-l="{v["keys"]}"{" hidden" if i else ""}>{inner}</ol>')
+    else:
+        b.append(f'<h2>What to do</h2><p>{esc(rule)}</p><ol class="ex">')
+        for name, dose, *cue in ex:
+            b.append(f'<li><b class="n">{esc(name)}</b><b class="d">{esc(dose)}</b><span>{esc(cue[0] if cue else cues[name])}</span></li>')
+        b.append("</ol>")
+    b.append('<div class="cols">')
+    for t, lines in w["text"]:
+        inner = ("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>") if lines[0].startswith("- ") else f"<p>{inline(' '.join(lines))}</p>"
+        b.append(f"<section><h2>{esc(t)}</h2>{inner}</section>")
+    rpe = "RPE is how hard it feels, from 0 (rest) to 10 (everything you have). " if "RPE" in w["effort"] else ""
+    b.append(f'</div><p class="foot">{rpe}Follow your coach\'s plan if it differs from this page.</p></main>')
+    return shell(f'{w["title"]} ({w["id"]})', w["summary"], sport, "".join(b), up, bool(lv))
 
 
 def library_page(w):
-    """'## ' starts a group, '### anchor | name | dose' an exercise, then text, '- ' points, 'Label: [name](url)'."""
-    t, b, jump, in_ul = TEXT[w["lang"]], [], [], False
-
-    def close():
-        nonlocal in_ul
-        if in_ul:
-            b.append("</ul>")
-        in_ul = False
-
+    """'## ' starts a group, '### anchor | name | dose' an exercise, then text, '- ' points, 'Video: [name](url)'."""
+    b, jump, in_ul = [], [], False
     for line in filter(None, map(str.strip, w["body"].splitlines())):
+        if in_ul and not line.startswith("- "):
+            b.append("</ul>")
+            in_ul = False
         if line.startswith("- "):
             if not in_ul:
                 b.append("<ul>")
                 in_ul = True
-            b.append(f"<li>{esc(line[2:])}</li>")
-            continue
-        close()
-        if line.startswith("### "):
+            b.append(f"<li>{inline(line[2:])}</li>")
+        elif line.startswith("### "):
             slug, name, *dose = (x.strip() for x in line[4:].split("|"))
             jump.append((slug, name))
             b.append(f'<h3 id="{esc(slug)}"><span>{esc(name)}</span>' + (f"<b>{esc(dose[0])}</b>" if dose else "") + "</h3>")
         elif line.startswith("## "):
             b.append(f"<h2>{esc(line[3:])}</h2>")
         elif m := re.match(r"(Video|More): (.+)", line):
-            b.append(f'<p class="links"><span>{m[1]}</span>{links(m[2])}</p>')
+            b.append(f'<p class="links"><span>{m[1]}</span>{inline(m[2])}</p>')
         else:
-            b.append(f"<p>{esc(line)}</p>")
-    close()
+            b.append(f"<p>{inline(line)}</p>")
+    if in_ul:
+        b.append("</ul>")
     if len({s for s, _ in jump}) != len(jump):
         raise ValueError(f'{w["slug"]}: duplicate anchor')
-    nav = "".join(f'<a href="#{esc(s)}">{esc(re.sub(r" \(.*\)$", "", n))}</a>' for s, n in jump)
-    body = (f'<header class="band"><div class="in"><p class="top"><a href="index.html">{t["all"]}</a><span>{esc(w["id"])}</span></p>'
-            f'<h1>{esc(w["title"])}</h1><p class="sum">{esc(w["summary"])}</p><p class="dose">{len(jump)} {t.get(w["sport"], t["n"])}</p>'
-            f'<nav aria-label="{t["find"]}">{nav}</nav></div></header>'
-            f'<main class="in lib">{"".join(b)}<p class="foot">{esc(t["foot"])}</p></main>')
-    return shell(w["title"], w["summary"], w["sport"], body, False, w["lang"])
+    nav = "".join(f'<a href="#{esc(s)}">{esc(re.sub(r" [(].*[)]$", "", n))}</a>' for s, n in jump)
+    noun = "drills" if w["sport"] == "swim" else "exercises"
+    body = (f'<header class="band"><div class="in">{top("../../", w["id"])}'
+            f'<h1>{esc(w["title"])}</h1><p class="sum">{esc(w["summary"])}</p><p class="dose">{len(jump)} {noun}</p>'
+            f'<nav aria-label="Go to">{nav}</nav></div></header>'
+            f'<main class="in lib">{"".join(b)}<p class="foot">Follow your coach\'s plan if it differs from this page.</p></main>')
+    return shell(w["title"], w["summary"], w["sport"], body, "../../")
 
 
-def shell(title, desc, cls, body, script=True, lang="en"):
-    js = '<script src="assets/page.js"></script>' if script else ""
-    return f"""<!DOCTYPE html>
-<html lang="{lang}"><head><meta charset="utf-8"><title>{esc(title)}</title>
-<meta name="claude:search" content="{esc(desc)}">
-<meta name="description" content="{esc(desc)}"><meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="assets/style.css"></head>
-<body class="{cls}">{body}{js}</body></html>
-"""
+def span(w):
+    keys = " ".join(v["keys"] for v in w["levels"]).split()
+    names = {"l1": "Beginner", "l2": "Intermediate", "l3": "Advanced"}
+    if not keys:
+        return ""
+    return "All levels" if len(set(keys)) == 3 else names[keys[0]] if len(set(keys)) == 1 else f"{names[keys[0]]} and {names[keys[-1]].lower()}"
 
 
-def workout_page(w):
-    sport, lv = w["sport"], w["levels"]
-    b = [f'<header class="band"><div class="in"><p class="top"><a href="index.html">All workouts</a><span>{SPORTS[sport]} · {esc(w["id"])}</span></p>'
-         f'<h1>{esc(w["title"])}</h1><p class="sum">{esc(w["summary"])}</p>']
-    if lv:
-        if len(lv) > 1:
-            b.append('<div class="tabs" role="group" aria-label="Your level">' + "".join(
-                f'<button type="button" id="tab-{k}" data-l="{k}" aria-pressed="{str(i == 0).lower()}">{n}</button>'
-                for i, (k, n, *_) in enumerate(lv)) + "</div>")
-        for i, (k, n, dose, tree, segs) in enumerate(lv):
-            b.append(f'<div class="lv" data-l="{k}"{" hidden" if i else ""}><p class="dose">{esc(dose)}</p>'
-                     f'<p class="facts">{total(sum(s["s"] for s in segs))} in total · {esc(w["effort"])}</p>'
-                     f'{chart(segs, f"{n}: {dose}. Bars show how hard each part is; the line is your threshold.")}'
-                     f'<p class="cap">The dashed line is your {"FTP" if sport == "bike" else "threshold pace"}.</p></div>')
-    else:
-        rule, ex = w["exercises"]
-        b.append(f'<p class="dose">{len(ex)} exercises</p><p class="facts">About {esc(w["time"])} · {esc(w["effort"])}</p>')
-    b.append('</div></header><main class="in">')
-    if lv:
-        if sport == "bike":
-            f = '<label for="anchor">Your FTP in watts</label><input id="anchor" data-k="ftp" inputmode="numeric" autocomplete="off" placeholder="e.g. 220">'
-        else:
-            f = '<label for="anchor">Your threshold pace per km</label><input id="anchor" data-k="pace" inputmode="text" autocomplete="off" placeholder="e.g. 5:30">'
-        b.append(f'<section class="me">{f}<p id="hint" aria-live="polite">Fill this in to see your own targets. It stays on this device.</p></section><h2>What to do</h2>')
-        for i, (k, n, dose, tree, _) in enumerate(lv):
-            b.append(f'<ol class="lv steps" data-l="{k}"{" hidden" if i else ""}>{steps_html(tree, sport)}</ol>')
-    else:
-        b.append(f'<h2>What to do</h2><p>{esc(rule)}</p><ol class="ex">' + "".join(
-            f'<li><b class="n">{esc(n)}</b><b class="d">{esc(d)}</b><span>{esc(c)}</span></li>' for n, d, c in ex) + "</ol>")
-    b.append('<div class="cols">')
-    for t, lines in w["text"]:
-        inner = ("<ul>" + "".join(f"<li>{esc(l[2:])}</li>" for l in lines) + "</ul>") if lines[0].startswith("- ") else f"<p>{esc(' '.join(lines))}</p>"
-        b.append(f"<section><h2>{esc(t)}</h2>{inner}</section>")
-    b.append('</div><p class="foot">RPE is how hard it feels, from 0 (rest) to 10 (everything you have). Follow your coach\'s plan if it differs from this page.</p></main>')
-    return shell(f'{w["title"]} ({w["id"]})', w["summary"], sport, "".join(b), bool(lv))
+def sport_page(sport, works, libs):
+    b, big = [], None
+    for g in GROUPS[sport]:
+        ws = [w for w in works if w["group"] == g]
+        if not ws:
+            continue
+        head, _, sub = g.partition(" / ")
+        if head != big:
+            b.append(f"<h2>{esc(head)}</h2>")
+            big = head
+        if sub:
+            b.append(f"<h3>{esc(sub)}</h3>")
+        b.append('<ul class="rows">' + "".join(
+            f'<li><a href="{w["slug"]}.html"><b>{esc(w["title"])}</b><span class="id">{esc(w["id"])}</span>'
+            f'<span class="s">{esc(w["summary"])}</span>' + (f'<span class="s">{span(w)}</span>' if w["levels"] else "") + "</a></li>"
+            for w in ws) + "</ul>")
+    if libs:
+        b.append("<h2>Instructions</h2>" + '<ul class="rows">' + "".join(
+            f'<li><a href="../instructions/{sport}/{w["slug"]}.html"><b>{esc(w["title"])}</b><span class="id"></span>'
+            f'<span class="s">{esc(w["summary"])}</span></a></li>' for w in libs) + "</ul>")
+    body = (f'<header class="band"><div class="in">{top("../", f"{len(works)} workouts")}<h1>{SPORTS[sport]} workouts</h1></div></header>'
+            f'<main class="in idx">{"".join(b)}</main>')
+    return shell(f"{SPORTS[sport]} workouts", f"All {sport} workouts, by goal and level.", sport, body, "../")
+
+
+def home_page(works, libs):
+    def tile(sport, href, name, text):
+        return f'<li><a class="{sport}" href="{href}"><b>{esc(name)}</b><em>{esc(text)}</em></a></li>'
+
+    wt = "".join(tile(s, f"{s}/index.html", n, f'{sum(w["sport"] == s for w in works)} workouts') for s, n in SPORTS.items())
+    it = "".join(tile(w["sport"], f'instructions/{w["sport"]}/{w["slug"]}.html', w["title"], w["summary"])
+                 for s in SPORTS for w in libs if w["sport"] == s)
+    return shell("Workout library", "Workouts and exercise instructions for athletes.", "home",
+                 f'<main class="in"><h1>Workout library</h1><h2>Workouts</h2><ul class="list two">{wt}</ul>'
+                 f'<h2>Instructions</h2><ul class="list">{it}</ul></main>', "")
+
+
+def write(rel, text):
+    p = OUT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
 
 
 def main():
-    works = [load(p) for p in sorted((ROOT / "content").glob("*.md"))]
-    OUT.mkdir(exist_ok=True)
+    works = [load(p) for p in sorted((CONTENT / "workouts").glob("*/*.md"))]
+    libs = [load(p) for p in sorted((CONTENT / "instructions").glob("*/*.md"))]
+    cues = load_cues()
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / ".nojekyll").touch()
-    shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
     for w in works:
-        (OUT / f'{w["slug"]}.html').write_text((library_page if w.get("kind") == "library" else workout_page)(w), encoding="utf-8")
-    def cards(ws):
-        return '<ul class="list">' + "".join(
-            f'<li lang="{w["lang"]}"><a class="{w["sport"]}" href="{w["slug"]}.html"><span>{SPORTS[w["sport"]]} · {esc(w["id"])}</span>'
-            f'<b>{esc(w["title"])}</b><em>{esc(w["summary"])}</em></a></li>' for w in ws) + "</ul>"
-
-    libs = [w for w in works if w.get("kind") == "library"]
-    body = (f'<main class="in"><h1>Workout library</h1>{cards([w for w in works if w not in libs])}'
-            f'<h2>Technique and exercises</h2>{cards(libs)}</main>')
-    (OUT / "index.html").write_text(shell("Workout library", "Workout instructions for athletes, one page per workout.",
-                                          "home", body, False), encoding="utf-8")
-    print(f"{len(works)} pages built")
+        write(f'{w["sport"]}/{w["slug"]}.html', workout_page(w, cues))
+    for w in libs:
+        write(f'instructions/{w["sport"]}/{w["slug"]}.html', library_page(w))
+    for s in SPORTS:
+        write(f"{s}/index.html", sport_page(s, [w for w in works if w["sport"] == s], [w for w in libs if w["sport"] == s]))
+    write("index.html", home_page(works, libs))
+    for old, new in MOVED.items():
+        if not (OUT / new).exists():
+            raise ValueError(f"redirect to a missing page: {new}")
+        write(old, f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Page moved</title><meta name="robots" content="noindex">'
+                   f'<script>location.replace("{new}" + location.hash)</script><meta http-equiv="refresh" content="1;url={new}"></head>'
+                   f'<body><p>This page has moved: <a href="{new}">open the new page</a>.</p></body></html>\n')
+    print(f"{len(works)} workouts and {len(libs)} instruction pages built")
 
 
 if __name__ == "__main__":

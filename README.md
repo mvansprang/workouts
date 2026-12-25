@@ -1,17 +1,28 @@
-# Athlete pages
+# Workout library
 
-Public workout instructions, one page per workout, linked from TrainingPeaks.
-**Never put client names, test results or plans in this folder.**
+Public workouts and exercise instructions for athletes, linked from TrainingPeaks.
+**Never put client names, test results or plans in this repository. Everyone can read it.**
 
-- `content/*.md`: the text and structure of each workout. Edit here only.
-- `python3 build.py`: writes the website to `docs/` (served by GitHub Pages).
-- File names are the links athletes use. Do not rename them once shared.
-- Add `#l1`, `#l2` or `#l3` to a link to open that level, e.g. `r-t1.html#l2`.
-- Doses come from the catalogues in the triathlon and cycling frameworks. Change both together.
+| Folder | What is in it |
+|---|---|
+| `content/workouts/{bike,run,swim,strength}/` | One file per workout. Edit here. |
+| `content/instructions/{swim,strength}/` | Technique and exercise pages, with a link per exercise. |
+| `content/shared/` | Warm-ups, cool-downs, standard advice and exercise cues used by many workouts. |
+| `docs/` | The website. Made by `python3 build.py`; never edit it by hand. |
 
-Step lines: `kind duration intensity | note`. `~` skips the step on the last repetition.
-Bike intensity is % of FTP, run intensity is % of threshold pace (speed).
+**Links.** File names are the addresses athletes use, so don't rename them. If a page has to move, add it to `MOVED` in `build.py`.
+Add `#l1`, `#l2` or `#l3` to open a level: `run/r-t1.html#l2`. For one drill: `instructions/swim/swim-drills.html#fist-drill`.
 
-Exercise libraries (`kind: library`, e.g. swim drills) are one page with a fixed link per exercise:
-`### anchor | name | dose`, then text, `- ` points and `Video: [name](https://...)`. Link: `swim-drills.html#fist-drill`.
-All pages are in English.
+**Doses** come from the catalogues in the private triathlon and cycling frameworks. Change both together.
+
+## Writing a workout
+
+- First lines: `id`, `title`, `sport`, `group` (a heading listed in `build.py`), `summary`, `effort`.
+- `## L2 Intermediate: 3 × 8 min` starts a level (`L2-L3` for a shared one).
+- `@name` inserts `content/shared/name.md`.
+- Bike and run steps: `kind duration target | note`. Kinds: `warmup`, `cooldown`, `steady`, `easy`, `work` (always shown as hard), `free`, `rest`, `max`. `head | Name` is a heading. `repeat 3` ... `end` repeats; `~` skips a step on the last round.
+- Bike targets are % of FTP, run targets % of threshold pace. Add `ftp` for bike steps in a brick, or a "text" to replace the target.
+- Distances: `400mtr`.
+- Swim rows: `6 × 100 m | note | target`, with target `CSS`, `CSS +3..5`, `CSS -3..-6` or words.
+- Strength rows: `exercise | sets`. The cue comes from `content/shared/cues.txt`.
+- Instruction pages have `kind: library` and `### anchor | name | dose`, then text, `- ` points and `Video: [name](https://...)`.

@@ -1,42 +1,31 @@
 id: C-T2
 title: Over-unders
 sport: bike
+group: Cycling / Threshold
 summary: Threshold blocks that keep switching between just above and just below your limit.
-effort: RPE 7–8 out of 10
+effort: RPE 7–8
 
 ## L2 Intermediate: 3 × 8 min
-warmup 10m 50-75% | Easy spin, building. Cadence 85–95
-steady 5m 75% | Steady endurance
-repeat 3
-steady 1m 100% | Opener: smooth, not all-out
-steady 1m 55% | Easy
-end
-steady 3m 55% | Easy, get ready
+@wu-bike
 repeat 3
 repeat 2
 steady 1m 108% | Over
 steady 3m 95% | Under
 end
-~steady 5m 55% | Easy between blocks
+~easy 5m 55% | Easy between blocks
 end
-cooldown 10m 65-45% | Easy spin
+@cd-bike
 
 ## L3 Advanced: 3 × 12 min
-warmup 10m 50-75% | Easy spin, building. Cadence 85–95
-steady 5m 75% | Steady endurance
-repeat 3
-steady 1m 100% | Opener: smooth, not all-out
-steady 1m 55% | Easy
-end
-steady 3m 55% | Easy, get ready
+@wu-bike
 repeat 3
 repeat 3
 steady 1m 108% | Over
 steady 3m 95% | Under
 end
-~steady 5m 55% | Easy between blocks
+~easy 5m 55% | Easy between blocks
 end
-cooldown 10m 65-45% | Easy spin
+@cd-bike
 
 ## How it should feel
 - The "over" minutes bite, but you stay in control.
