@@ -368,6 +368,7 @@ def card(w):
         pic = f'<span class="count"><b>{len(w["exercises"][1])}</b> exercises</span>'
         size = w["time"]
         w = w | {"summary": "With " + ", ".join(e[0].split(",")[0].lower() for e in w["exercises"][1][1:5]) + " and more."}
+        w["summary"] = re.sub(r"\b(romanian|bulgarian|copenhagen|pallof)", lambda m: m[1].capitalize(), w["summary"])
     keys = " ".join(v["keys"] for v in w["levels"]).split()
     levels = "".join(f"<i>{n}</i>" for k, n in (("l1", "Beginner"), ("l2", "Intermediate"), ("l3", "Advanced")) if k in keys)
     return (f'<li><a href="{w["slug"]}.html"><span class="pic">{pic}</span><span class="txt"><span class="id">{esc(w["id"])}</span>'
