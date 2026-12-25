@@ -41,6 +41,7 @@ b{font-weight:600}ol,ul{margin:0;padding:0}
 .rep .rep{padding-left:0}.rep ol>:last-child{border-bottom:0}
 .times{font-size:22px;color:var(--mark);margin-bottom:4px}
 .ex{counter-reset:e}.ex li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-block:13px;border-bottom:1px solid var(--rule)}
+.ex a{color:inherit;text-decoration-color:var(--mark);text-underline-offset:3px}
 .ex .d{color:var(--mark);text-align:right}.ex span{grid-column:1/-1;color:var(--soft)}
 .cols ul{padding-left:20px}.cols li{margin-bottom:6px}.cols p{margin:0}
 .foot{margin:36px 0 48px;padding-top:16px;border-top:1px solid var(--rule);color:var(--soft);font-size:15px}
@@ -92,3 +93,4 @@ html{scroll-padding-top:12px}
 .idx h2{margin:40px 0 14px}.idx .start{padding-left:20px;max-width:40em}.start li{margin-bottom:6px}
 .drill ol{padding-left:24px}.drill ol li{padding-left:4px}.drill ol li::marker{font-weight:600;color:var(--mark)}
 .get{margin:28px 0}.idx>.get{margin:28px 0 0}.get p{margin:0 0 8px;color:var(--soft);font-size:16px;max-width:40em}
+.draw .plate{fill:var(--deep);stroke:var(--line);stroke-width:5}.draw .hub{fill:var(--line)}.draw .bell,.draw .seat,.draw .post{fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round}.draw .cord{fill:none;stroke:var(--line);stroke-width:2.5}

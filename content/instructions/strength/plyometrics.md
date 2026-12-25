@@ -33,7 +33,7 @@ Learn to land quietly and in balance. Every other jump builds on this position.
 - Easier: drop more slowly and less deep.
 - Harder: land on one leg, once both legs are quiet and stable.
 
-### pogo-hops | Pogo hops | 3 × 10, later 3 × 15
+### pogo-hops | Pogo hops | 3 × 10
 Small, fast hops that teach your ankles to work like a spring.
 #### How to do it
 1. Stand tall with your feet hip-width apart and your knees almost straight.
@@ -67,7 +67,7 @@ Light, regular contacts that build rhythm and get your calves and feet used to h
 - Easier: leave the rope out and hop over a line on the floor.
 - Harder: switch from foot to foot, as if you are running on the spot.
 
-### a-skip | A-skip | 3 × 15 m
+### a-skip | A-skip | 2 × 15 m
 A running drill for a good knee lift, a tall posture and an active foot.
 #### How to do it
 1. Skip forward with small steps and stay tall.
@@ -137,7 +137,7 @@ Quick feet and strong ankles from side to side.
 - Easier: slow down and pause after every hop.
 - Harder: do more hops in the same 10 s. Later, use one leg.
 
-### lateral-bound | Lateral bound with a held landing | 3 × 5 per side
+### lateral-bound | Lateral bound with a held landing | 2 × 5 per side
 Sideways power and stability on one leg.
 #### How to do it
 1. Stand on one leg, with your knee slightly bent and your hips back.
@@ -154,7 +154,7 @@ Sideways power and stability on one leg.
 - Easier: take a small sideways step-jump and touch the floor with your other foot.
 - Harder: jump further, with the same quiet landing.
 
-### split-jump | Split jump | 3 × 6 per side
+### split-jump | Split jump | 2 × 6 per side
 Leg power in a split position, with a quick change in the air.
 #### How to do it
 1. Start in a split stance, with one foot in front and both knees bent.
@@ -190,7 +190,7 @@ Several jumps in a row with short, springy contacts.
 - Easier: hop over lines or flat markers.
 - Harder: use slightly higher hurdles, if your contacts stay just as short.
 
-### bounding | Bounding | 4 × 20 m
+### bounding | Bounding | 3 × 20 m
 Long, powerful running strides that train your push-off.
 #### How to do it
 1. Start with a few steps of easy jogging.
@@ -207,7 +207,7 @@ Long, powerful running strides that train your push-off.
 - Easier: do skips for height or shorter bounds over 10 m.
 - Harder: use fewer strides for the same 20 m.
 
-### single-leg-hops | Single-leg hops | 3 × 8 per leg
+### single-leg-hops | Single-leg hops | 2 × 8 per leg
 A strong spring in one leg, as in every running step.
 #### How to do it
 1. Stand tall on one leg, with your other foot off the floor.

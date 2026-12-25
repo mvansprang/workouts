@@ -1,7 +1,7 @@
 ## How it should feel
-- You could do 1 to 2 more reps at the end of every set.
-- Lift with the intention to move fast.
-- Jumps are short, sharp and fully rested.
+- The heavy sets are very hard, but every rep looks the same.
+- You mean to move fast, even when the bar moves slowly.
+- Take your full rest. You need it for the next heavy set.
 
 ## If it goes wrong
 - Technique slipping? Use less weight or do fewer reps.

@@ -1,21 +1,19 @@
 id: STR-3B
-title: Strength and power B
+title: Plyo: advanced
 sport: strength
-group: Triathlon / Strength and power (weeks 19–26)
-summary: Your heaviest weights, plus explosive jumps.
-effort: 1–2 reps left in every set
-time: 50 min
+group: Triathlon / Advanced (week 15 onward)
+summary: Fast, powerful jumps with full rest.
+effort: All-out quality, never tiring
+time: 25 min
 
-## Exercises: Rest 2–3 min on the heavy lifts and between hard jumps.
-Bounding | 4 × 20 m
+## Exercises: Warm up for 5–10 min and finish with a few easy hops. Rest 1–2 min between sets.
+Mini-hurdle hops | 4 × 5
 Drop jump | 3 × 5
-Trap-bar deadlift | 4 × 3–5
-Heavy Bulgarian split squat | 3 × 5 per leg
-Heavy hip thrust | 3 × 6
-Tibialis raise | 2 × 15
-Straight-arm cable pulldown | 3 × 10
+Bounding | 3 × 20 m
+Single-leg hops in place | 2 × 8 per leg
+Pallof press | 2 × 8 per side
 
-@strength-3
+@plyo
 
 ## Why you do this
-You combine your heaviest lifts with fast jumps, to use your strength quickly.
+Jumps teach your legs to work like a spring, which can help you run more economically. They work best next to heavy strength work. One short session a week keeps them fresh.

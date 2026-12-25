@@ -1,22 +1,23 @@
 id: STR-1A
-title: Base strength A
+title: Heavy strength: beginner
 sport: strength
-group: Triathlon / Base strength (weeks 5–10)
-summary: Build muscle and tendon strength with moderate weights.
-effort: 2–3 reps left in every set
+group: Triathlon / Beginner (weeks 1–6)
+summary: Learn the two main lifts, with a few heavier sets from week 4.
+effort: 3–4 reps left in every set
 time: 45 min
 
-## Exercises: Rest 90–120 s between sets.
-Pogo hops | 3 × 15
-Squat jump, hold the landing | 3 × 5
-Goblet squat, later front squat | 3 × 8–12
-Romanian deadlift | 3 × 8–10
-Reverse lunge with dumbbells | 3 × 8 per leg
-Single-leg calf raise | 3 × 10–15 per leg
-Dumbbell row | 3 × 10
-Pallof press | 3 × 10 per side
+## Exercises: Warm up for 5 min, then do 1–2 lighter sets of the first two lifts. Rest 90 s between sets. 2 s down, 1 s up.
+Goblet squat, later with a bar | 3 × 8
+Romanian deadlift, later trap-bar deadlift | 3 × 8
+Step-up, low box | 2 × 8–10 per leg
+Calf raise, later on one leg | 3 × 12–15
+Row | 2 × 10–12
+Dead bug | 2 × 8 per side
+
+## From week 4
+Make the first two lifts heavier, if your technique is good: 2 × 5–6 with 3 reps left, then 1 × 8 with your old weight. Rest 2–3 min after a heavy set.
 
 @strength-1
 
 ## Why you do this
-You build muscle and tendons that can handle heavier weights later.
+You learn the lifts and build muscle and tendons that can handle more. You start with a few heavier sets early, because runners who were new to lifting did well with this in small studies, with weights that went up step by step.

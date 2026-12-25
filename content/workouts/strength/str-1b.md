@@ -1,23 +1,21 @@
 id: STR-1B
-title: Base strength B
+title: Plyo and light strength: beginner
 sport: strength
-group: Triathlon / Base strength (weeks 5–10)
-summary: Build muscle and tendon strength with moderate weights.
-effort: 2–3 reps left in every set
-time: 45 min
+group: Triathlon / Beginner (weeks 1–6)
+summary: Learn to land and hop, then practise your technique with light weights.
+effort: Easy, 3–4 reps left
+time: 25–30 min
 
-## Exercises: Rest 90–120 s between sets.
-Lateral line hops | 3 × 10 s
-Countermovement jump | 3 × 5
-Trap-bar deadlift | 3 × 8
-Bulgarian split squat | 3 × 8 per leg
-Hip thrust | 3 × 10
-Loaded bent-knee calf raise | 3 × 12
-Push-up | 3 × 8–12
-Lat pulldown | 3 × 10
-Copenhagen plank, short lever | 2 × 15–20 s per side
+## Exercises: Warm up for 5 min. Rest 1 min between sets of jumps and strength work.
+Landing drill | 3 × 5
+Pogo hops | 3 × 10
+A-skip | 2 × 15 m
+Split squat | 2 × 8 per leg
+Bent-knee calf raise | 2 × 15
+Straight-arm band pulldown | 2 × 12
+Side plank | 2 × 20–30 s per side
 
-@strength-1
+@plyo
 
 ## Why you do this
-You build muscle and tendons that can handle heavier weights later.
+Jumps teach your legs to work like a spring, which can help you run more economically. They work best next to heavy strength work. One short session a week keeps them fresh.
