@@ -74,3 +74,16 @@ html{scroll-padding-top:12px}
 .lib p{margin:0 0 8px;max-width:40em}.lib ul{padding-left:20px;max-width:40em}.lib li{margin-bottom:5px}
 .links{display:flex;flex-wrap:wrap;gap:0 16px;align-items:baseline}.links span{font-weight:600}.links a{color:var(--mark);padding-block:9px}
 @media(max-width:480px){.step{grid-template-columns:72px minmax(0,1fr) auto}.ref{display:none}}
+/* swim drill drawings */
+.draw{display:block;width:100%;height:100%;--on:#ffd34d}
+.draw polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.draw .body{stroke:#fff}.draw .fin{stroke:#8fdbe4}.draw .on{stroke:var(--on)}.draw .edge{stroke:#04606d}.draw .fill{fill:#fff}.draw .onfill{fill:var(--on)}.draw .edge2{fill:#04606d}
+.draw .deep{fill:#04606d}.draw .surf{fill:none;stroke:#8fdbe4;stroke-width:2.5}
+.draw .move{fill:none;stroke:var(--on);stroke-width:3;stroke-dasharray:6 5;stroke-linecap:round}.draw .tip{fill:var(--on)}
+.draw .tube,.draw .wave{fill:none;stroke:#8fdbe4;stroke-width:4;stroke-linecap:round}.draw .cut{stroke:var(--on);stroke-width:5;stroke-linecap:round}
+.draw text{fill:var(--on);font:600 22px "Barlow Condensed",sans-serif}
+.cards.draws a{grid-template-rows:auto 1fr}.draws .pic{padding:0;aspect-ratio:2/1}.draws .txt b{padding-right:0}
+.hero{max-width:520px;margin:0 0 4px;aspect-ratio:2/1}
+.drill h2:first-child{margin-top:28px}.drill ul{padding-left:20px}.drill li{margin-bottom:8px}
+.go{display:flex;flex-wrap:wrap;gap:10px}.go a{background:var(--field);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:6px}
+.next{display:flex;justify-content:space-between;gap:16px;margin-top:36px}.next a{color:var(--mark);padding-block:10px}.next a:last-child{text-align:right}

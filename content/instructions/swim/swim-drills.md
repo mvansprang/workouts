@@ -2,6 +2,7 @@ id: Technique
 title: Swim drills
 sport: swim
 kind: library
+pages: yes
 summary: Eleven drills to improve your technique in the water, each with its goal, how to do it and an example video.
 
 ### kicking | Kicking (without a board)

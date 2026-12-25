@@ -5,6 +5,8 @@ import pathlib
 import re
 import shutil
 
+import drawings
+
 ROOT = pathlib.Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUT = ROOT / "docs"
@@ -340,6 +342,48 @@ def library_page(w):
     return shell(w["title"], w["summary"], w["sport"], body, "../../")
 
 
+def split_library(w):
+    """Items of a library with 'pages: yes': each becomes its own page."""
+    items = []
+    for part in re.split(r"^### ", w["body"], flags=re.M)[1:]:
+        head, _, body = part.partition("\n")
+        slug, name = (x.strip() for x in head.split("|"))
+        lines = [l.strip() for l in body.splitlines() if l.strip()]
+        items.append({"slug": slug, "name": re.sub(r" [(].*[)]$", "", name),
+                      "extra": "".join(re.findall(r"[(](.*)[)]$", name)), "goal": lines[0],
+                      "points": [l[2:] for l in lines if l.startswith("- ")],
+                      "links": [re.match(r"(Video|More): (.+)", l).groups() for l in lines[1:] if not l.startswith("- ")]})
+    return items
+
+
+def library_cards(w, items):
+    cards = "".join(f'<li><a href="{i["slug"]}.html"><span class="pic">{drawings.drawing(i["slug"])}</span><span class="txt">'
+                    f'<b>{esc(i["name"])}</b><span class="s">{esc(i["goal"])}</span></span></a></li>' for i in items)
+    # links from before each drill had its own page: swim-drills.html#fist-drill
+    js = ('<script>{const h=location.hash.slice(1)+".html";'
+          'if([...document.querySelectorAll(".cards a")].some(a=>a.getAttribute("href")===h))location.replace(h)}</script>')
+    body = (f'<header class="band"><div class="in">{top("../../", w["id"], w["sport"])}<h1>{esc(w["title"])}</h1>'
+            f'<p class="sum">{esc(w["summary"])}</p></div></header>'
+            f'<main class="in idx"><ul class="cards draws">{cards}</ul></main>{js}')
+    return shell(w["title"], w["summary"], w["sport"], body, "../../")
+
+
+def item_page(w, items, n):
+    i = items[n]
+    crumb = (f'<p class="top"><span class="crumb"><a href="../../index.html">All sports</a><a href="{w["slug"]}.html">{esc(w["title"])}</a></span></p>')
+    videos = "".join(inline(t) for k, t in i["links"] if k == "Video")
+    more = " ".join(inline(t) for k, t in i["links"] if k == "More")
+    prev = f'<a href="{items[n - 1]["slug"]}.html">‹ {esc(items[n - 1]["name"])}</a>' if n else "<span></span>"
+    nxt = f'<a href="{items[n + 1]["slug"]}.html">{esc(items[n + 1]["name"])} ›</a>' if n + 1 < len(items) else ""
+    body = (f'<header class="band"><div class="in">{crumb}<h1>{esc(i["name"])}</h1>'
+            + (f'<p class="for">{esc(i["extra"][0].upper() + i["extra"][1:])}</p>' if i["extra"] else "")
+            + f'<p class="sum">{esc(i["goal"])}</p><div class="hero">{drawings.drawing(i["slug"])}</div></div></header>'
+            f'<main class="in drill"><h2>How to do it</h2><ul>{"".join(f"<li>{inline(p)}</li>" for p in i["points"])}</ul>'
+            f'<h2>Video</h2><div class="go">{videos}</div>' + (f'<p>Read more: {more}</p>' if more else "")
+            + f'<div class="next">{prev}{nxt}</div><p class="foot">Follow your coach\'s plan if it differs from this page.</p></main>')
+    return shell(i["name"], i["goal"], w["sport"], body, "../../")
+
+
 def swim_segs(rows):
     """Swim rows as chart segments: width is distance, height a rough picture of the effort."""
     fixed = {"Easy": 55, "Up to CSS": 85, "All-out": 130}
@@ -427,7 +471,14 @@ def main():
     for w in works:
         write(f'{w["sport"]}/{w["slug"]}.html', workout_page(w, cues))
     for w in libs:
-        write(f'instructions/{w["sport"]}/{w["slug"]}.html', library_page(w))
+        folder = f'instructions/{w["sport"]}'
+        if w.get("pages") == "yes":
+            items = split_library(w)
+            write(f'{folder}/{w["slug"]}.html', library_cards(w, items))
+            for n, i in enumerate(items):
+                write(f'{folder}/{i["slug"]}.html', item_page(w, items, n))
+        else:
+            write(f'{folder}/{w["slug"]}.html', library_page(w))
     for s in SPORTS:
         write(f"{s}/index.html", sport_page(s, [w for w in works if w["sport"] == s], [w for w in libs if w["sport"] == s]))
     write("index.html", home_page(works, libs))

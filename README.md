@@ -11,7 +11,7 @@ Public workouts and exercise instructions for athletes, linked from TrainingPeak
 | `docs/` | The website. Made by `python3 build.py`; never edit it by hand. |
 
 **Links.** File names are the addresses athletes use, so don't rename them. If a page has to move, add it to `MOVED` in `build.py`.
-Add `#l1`, `#l2` or `#l3` to open a level: `run/r-t1.html#l2`. For one drill: `instructions/swim/swim-drills.html#fist-drill`.
+Add `#l1`, `#l2` or `#l3` to open a level: `run/r-t1.html#l2`. For one drill: `instructions/swim/fist-drill.html`.
 
 **Doses** come from the catalogues in the private triathlon and cycling frameworks. Change both together.
 
@@ -26,3 +26,4 @@ Add `#l1`, `#l2` or `#l3` to open a level: `run/r-t1.html#l2`. For one drill: `i
 - Swim rows: `6 × 100 m | note | target`, with target `CSS`, `CSS +3..5`, `CSS -3..-6` or words.
 - Strength rows: `exercise | sets`. The cue comes from `content/shared/cues.txt`.
 - Instruction pages have `kind: library` and `### anchor | name | dose`, then text, `- ` points and `Video: [name](https://...)`.
+- With `pages: yes` every `###` item gets its own page and a card with a drawing from `drawings.py`.
