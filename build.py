@@ -343,43 +343,66 @@ def library_page(w):
 
 
 def split_library(w):
-    """Items of a library with 'pages: yes': each becomes its own page."""
-    items = []
-    for part in re.split(r"^### ", w["body"], flags=re.M)[1:]:
-        head, _, body = part.partition("\n")
-        slug, name = (x.strip() for x in head.split("|"))
-        lines = [l.strip() for l in body.splitlines() if l.strip()]
-        items.append({"slug": slug, "name": re.sub(r" [(].*[)]$", "", name),
-                      "extra": "".join(re.findall(r"[(](.*)[)]$", name)), "goal": lines[0],
-                      "points": [l[2:] for l in lines if l.startswith("- ")],
-                      "links": [re.match(r"(Video|More): (.+)", l).groups() for l in lines[1:] if not l.startswith("- ")]})
-    return items
+    """Groups of a library with 'pages: yes': (heading, points, items). Each item becomes its own page, with '#### ' sections."""
+    groups, sections = [("", [], [])], None
+    for line in filter(None, map(str.strip, w["body"].splitlines())):
+        title, points, items = groups[-1]
+        if line.startswith("#### "):
+            sections.append((line[5:], []))
+        elif line.startswith("### "):
+            slug, name, *dose = (x.strip() for x in line[4:].split("|"))
+            sections = []
+            items.append({"slug": slug, "name": re.sub(r" [(].*[)]$", "", name), "extra": "".join(re.findall(r"[(](.*)[)]$", name)),
+                          "dose": "".join(dose), "goal": "", "group": title, "sections": sections, "links": []})
+        elif line.startswith("## "):
+            groups.append((line[3:], [], []))
+        elif m := re.match(r"(Video|More): (.+)", line):
+            items[-1]["links"].append(m.groups())
+        elif m := re.match(r"(-|\d+[.]) (.+)", line):
+            if items and not sections:
+                sections.append(("How to do it", []))
+            (sections[-1][1] if items else points).append(m.groups())
+        else:
+            items[-1]["goal"] = line
+    return [g for g in groups if g[1] or g[2]]
 
 
-def library_cards(w, items):
-    cards = "".join(f'<li><a href="{i["slug"]}.html"><span class="pic">{drawings.drawing(i["slug"])}</span><span class="txt">'
-                    f'<b>{esc(i["name"])}</b><span class="s">{esc(i["goal"])}</span></span></a></li>' for i in items)
+def points_html(points, cls=""):
+    tag = "ul" if points[0][0] == "-" else "ol"
+    return f'<{tag}{cls}>{"".join(f"<li>{inline(t)}</li>" for _, t in points)}</{tag}>'
+
+
+def library_cards(w, groups):
+    body = ""
+    for title, points, items in groups:
+        body += (f"<h2>{esc(title)}</h2>" if title else "") + (points_html(points, ' class="start"') if points else "")
+        if items:
+            body += '<ul class="cards draws">' + "".join(
+                f'<li><a href="{i["slug"]}.html"><span class="pic">{drawings.drawing(i["slug"])}</span><span class="txt">'
+                f'<b>{esc(i["name"])}</b><span class="s">{esc(i["goal"])}</span>'
+                + (f'<span class="m">{esc(i["dose"])}</span>' if i["dose"] else "") + "</span></a></li>" for i in items) + "</ul>"
     # links from before each drill had its own page: swim-drills.html#fist-drill
     js = ('<script>{const h=location.hash.slice(1)+".html";'
           'if([...document.querySelectorAll(".cards a")].some(a=>a.getAttribute("href")===h))location.replace(h)}</script>')
     body = (f'<header class="band"><div class="in">{top("../../", w["id"], w["sport"])}<h1>{esc(w["title"])}</h1>'
-            f'<p class="sum">{esc(w["summary"])}</p></div></header>'
-            f'<main class="in idx"><ul class="cards draws">{cards}</ul></main>{js}')
+            f'<p class="sum">{esc(w["summary"])}</p></div></header><main class="in idx">{body}</main>{js}')
     return shell(w["title"], w["summary"], w["sport"], body, "../../")
 
 
 def item_page(w, items, n):
     i = items[n]
-    crumb = (f'<p class="top"><span class="crumb"><a href="../../index.html">All sports</a><a href="{w["slug"]}.html">{esc(w["title"])}</a></span></p>')
+    crumb = (f'<p class="top"><span class="crumb"><a href="../../index.html">All sports</a><a href="{w["slug"]}.html">{esc(w["title"])}</a></span>'
+             f'<span>{esc(i["group"].partition(":")[0])}</span></p>')
     videos = "".join(inline(t) for k, t in i["links"] if k == "Video")
     more = " ".join(inline(t) for k, t in i["links"] if k == "More")
     prev = f'<a href="{items[n - 1]["slug"]}.html">‹ {esc(items[n - 1]["name"])}</a>' if n else "<span></span>"
     nxt = f'<a href="{items[n + 1]["slug"]}.html">{esc(items[n + 1]["name"])} ›</a>' if n + 1 < len(items) else ""
     body = (f'<header class="band"><div class="in">{crumb}<h1>{esc(i["name"])}</h1>'
             + (f'<p class="for">{esc(i["extra"][0].upper() + i["extra"][1:])}</p>' if i["extra"] else "")
-            + f'<p class="sum">{esc(i["goal"])}</p><div class="hero">{drawings.drawing(i["slug"])}</div></div></header>'
-            f'<main class="in drill"><h2>How to do it</h2><ul>{"".join(f"<li>{inline(p)}</li>" for p in i["points"])}</ul>'
-            f'<h2>Video</h2><div class="go">{videos}</div>' + (f'<p>Read more: {more}</p>' if more else "")
+            + f'<p class="sum">{esc(i["goal"])}</p>' + (f'<p class="dose">{esc(i["dose"])}</p>' if i["dose"] else "")
+            + f'<div class="hero">{drawings.drawing(i["slug"])}</div></div></header><main class="in drill">'
+            + "".join(f"<h2>{esc(t)}</h2>{points_html(p)}" for t, p in i["sections"])
+            + (f'<h2>Video</h2><div class="go">{videos}</div>' if videos else "") + (f'<p>Read more: {more}</p>' if more else "")
             + f'<div class="next">{prev}{nxt}</div><p class="foot">Follow your coach\'s plan if it differs from this page.</p></main>')
     return shell(i["name"], i["goal"], w["sport"], body, "../../")
 
@@ -477,8 +500,9 @@ def main():
     for w in libs:
         folder = f'instructions/{w["sport"]}'
         if w.get("pages") == "yes":
-            items = split_library(w)
-            write(f'{folder}/{w["slug"]}.html', library_cards(w, items))
+            groups = split_library(w)
+            items = [i for g in groups for i in g[2]]
+            write(f'{folder}/{w["slug"]}.html', library_cards(w, groups))
             for n, i in enumerate(items):
                 write(f'{folder}/{i["slug"]}.html', item_page(w, items, n))
         else:
