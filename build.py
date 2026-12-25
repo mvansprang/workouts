@@ -6,10 +6,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / "docs"
 SPORTS = {"bike": "Bike", "run": "Run", "swim": "Swim", "strength": "Strength"}
 TEXT = {
-    "en": {"all": "All workouts", "find": "Go to", "n": "exercises",
+    "en": {"all": "All workouts", "find": "Go to", "n": "exercises", "swim": "drills",
            "foot": "Follow your coach's plan if it differs from this page."},
-    "nl": {"all": "Alle workouts", "find": "Ga naar", "n": "drills",
-           "foot": "Volg het plan van je coach als dat afwijkt van deze pagina."},
 }
 esc = html.escape
 
@@ -171,7 +169,7 @@ def library_page(w):
             b.append(f'<h3 id="{esc(slug)}"><span>{esc(name)}</span>' + (f"<b>{esc(dose[0])}</b>" if dose else "") + "</h3>")
         elif line.startswith("## "):
             b.append(f"<h2>{esc(line[3:])}</h2>")
-        elif m := re.match(r"(Video|Uitleg|More): (.+)", line):
+        elif m := re.match(r"(Video|More): (.+)", line):
             b.append(f'<p class="links"><span>{m[1]}</span>{links(m[2])}</p>')
         else:
             b.append(f"<p>{esc(line)}</p>")
@@ -180,7 +178,7 @@ def library_page(w):
         raise ValueError(f'{w["slug"]}: duplicate anchor')
     nav = "".join(f'<a href="#{esc(s)}">{esc(re.sub(r" \(.*\)$", "", n))}</a>' for s, n in jump)
     body = (f'<header class="band"><div class="in"><p class="top"><a href="index.html">{t["all"]}</a><span>{esc(w["id"])}</span></p>'
-            f'<h1>{esc(w["title"])}</h1><p class="sum">{esc(w["summary"])}</p><p class="dose">{len(jump)} {t["n"]}</p>'
+            f'<h1>{esc(w["title"])}</h1><p class="sum">{esc(w["summary"])}</p><p class="dose">{len(jump)} {t.get(w["sport"], t["n"])}</p>'
             f'<nav aria-label="{t["find"]}">{nav}</nav></div></header>'
             f'<main class="in lib">{"".join(b)}<p class="foot">{esc(t["foot"])}</p></main>')
     return shell(w["title"], w["summary"], w["sport"], body, False, w["lang"])

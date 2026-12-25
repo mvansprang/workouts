@@ -14,4 +14,4 @@ Bike intensity is % of FTP, run intensity is % of threshold pace (speed).
 
 Exercise libraries (`kind: library`, e.g. swim drills) are one page with a fixed link per exercise:
 `### anchor | name | dose`, then text, `- ` points and `Video: [name](https://...)`. Link: `swim-drills.html#fist-drill`.
-`lang: nl` or `en` sets the language of a library page.
+All pages are in English.
