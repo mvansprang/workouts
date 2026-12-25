@@ -30,6 +30,7 @@ GROUPS = {
 MOVED = {
     "c-t2.html": "bike/c-t2.html", "r-t1.html": "run/r-t1.html", "str-0a.html": "strength/str-0a.html",
     "swim-drills.html": "instructions/swim/swim-drills.html", "plyometrics.html": "instructions/strength/plyometrics.html",
+    "instructions/strength/plyometrics-guide.html": "instructions/strength/plyometrics.html",
 }
 ANCHORS = {
     "ftp": ("Your FTP in watts", "numeric", "e.g. 220", "FTP"),
@@ -549,6 +550,7 @@ def main():
     for old, new in MOVED.items():
         if not (OUT / new).exists():
             raise ValueError(f"redirect to a missing page: {new}")
+        new = "../" * old.count("/") + new
         write(old, f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Page moved</title><meta name="robots" content="noindex">'
                    f'<script>location.replace("{new}" + location.hash)</script><meta http-equiv="refresh" content="1;url={new}"></head>'
                    f'<body><p>This page has moved: <a href="{new}">open the new page</a>.</p></body></html>\n')
