@@ -47,7 +47,7 @@ b{font-weight:600}ol,ul{margin:0;padding:0}
 .home h1{padding-block:40px 24px}.list{display:grid;gap:8px;padding-bottom:48px}
 .list a{display:grid;gap:2px;padding:18px 20px;background:var(--field);color:#fff;text-decoration:none;border-radius:4px}
 .list b{font:600 32px/1.05 "Barlow Condensed",sans-serif}.list em{font-style:normal}
-.crumb{display:flex;flex-wrap:wrap;gap:0 16px}.crumb a{padding-block:0}
+.crumb{display:flex;flex-wrap:wrap}.crumb a{padding-block:0}.crumb a+a::before{content:"›";display:inline-block;padding:0 12px;font-weight:600;text-decoration:none}
 .for{margin:0 0 12px}
 .part{font:600 24px/1.1 "Barlow Condensed",sans-serif;padding:22px 0 8px;border-bottom:1px solid var(--rule)}
 .home h1{padding-bottom:0}.home h2{margin:28px 0 12px}.home .list{padding-bottom:0}.home main{padding-bottom:48px}
