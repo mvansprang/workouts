@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>B-V4 Four by four minutes (Intermediate and advanced)</name>
+  <description>Four hard efforts of four minutes.
+4 × 4 min. RPE 8–9.
+Instructions: https://training.vsprang.nl/bike/b-v4.html#l2</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="B-V4" />
+    <tag name="Intermediate and advanced" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
+    </Warmup>
+    <SteadyState Duration="300" Power="0.75">
+      <textevent timeoffset="0" message="Steady endurance" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55">
+      <textevent timeoffset="0" message="Target 105-110 % FTP. Opener: smooth, not all-out" />
+      <textevent timeoffset="60" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy, get ready" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="240" OffDuration="180" OnPower="1.15" OffPower="0.55">
+      <textevent timeoffset="0" message="Target 110-120 % FTP. Hard" />
+      <textevent timeoffset="240" message="Easy" />
+      <textevent timeoffset="420" message="Target 110-120 % FTP. Hard" />
+      <textevent timeoffset="660" message="Easy" />
+      <textevent timeoffset="840" message="Target 110-120 % FTP. Hard" />
+      <textevent timeoffset="1080" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="240" Power="1.15">
+      <textevent timeoffset="0" message="Target 110-120 % FTP. Hard" />
+    </SteadyState>
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Cooldown>
+  </workout>
+</workout_file>

@@ -28,3 +28,7 @@ Add `#l1`, `#l2` or `#l3` to open a level: `run/r-t1.html#l2`. For one drill: `i
 - Instruction pages have `kind: library` and `### anchor | name | dose`, then text, `- ` points and `Video: [name](https://...)`.
 - With `pages: yes` every `###` item gets its own page and a card with a drawing from `drawings.py`.
   An item can have `#### ` sections with `- ` points or `1. ` steps. `plyometrics-guide.md` is the detailed version of `plyometrics.md`: keep the doses the same in both.
+
+## TrainingPeaks files
+
+`build.py` also writes a `.zwo` file for every bike workout and level to `docs/files/bike/`, plus one zip (`zwo.py`). They come from the same steps as the page. A range such as 91-100% becomes its midpoint with the range as a message, and an all-out effort becomes 150 % FTP. TrainingPeaks keeps its own copy after import: import a file again when the workout changes.

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>C-G5 Gravel skills ride (All levels)</name>
+  <description>An easy ride to practise your gravel technique.
+60 to 90 min. RPE 1–3.
+Instructions: https://training.vsprang.nl/bike/c-g5.html#l1</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="C-G5" />
+    <tag name="All levels" />
+  </tags>
+  <workout>
+    <SteadyState Duration="3600" Power="0.65">
+      <textevent timeoffset="0" message="Below 75 % FTP. Loose corners, ruts and sand. Practise eating and drinking with one hand" />
+    </SteadyState>
+  </workout>
+</workout_file>

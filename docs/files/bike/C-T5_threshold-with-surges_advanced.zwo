@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>C-T5 Threshold with surges (Advanced)</name>
+  <description>Threshold blocks with a short surge every three minutes.
+3 × 15 min, later 3 × 20 min. RPE 7–8.
+Instructions: https://training.vsprang.nl/bike/c-t5.html#l3</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="C-T5" />
+    <tag name="Advanced" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
+    </Warmup>
+    <SteadyState Duration="300" Power="0.75">
+      <textevent timeoffset="0" message="Steady endurance" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1" OffPower="0.55">
+      <textevent timeoffset="0" message="Opener: smooth, not all-out" />
+      <textevent timeoffset="60" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy, get ready" />
+    </SteadyState>
+    <IntervalsT Repeat="5" OnDuration="15" OffDuration="165" OnPower="1.4" OffPower="0.92">
+      <textevent timeoffset="0" message="Surge" />
+      <textevent timeoffset="15" message="Settle back" />
+      <textevent timeoffset="180" message="Surge" />
+      <textevent timeoffset="195" message="Settle back" />
+      <textevent timeoffset="360" message="Surge" />
+      <textevent timeoffset="375" message="Settle back" />
+      <textevent timeoffset="540" message="Surge" />
+      <textevent timeoffset="555" message="Settle back" />
+      <textevent timeoffset="720" message="Surge" />
+      <textevent timeoffset="735" message="Settle back" />
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Easy between blocks" />
+    </SteadyState>
+    <IntervalsT Repeat="5" OnDuration="15" OffDuration="165" OnPower="1.4" OffPower="0.92">
+      <textevent timeoffset="0" message="Surge" />
+      <textevent timeoffset="15" message="Settle back" />
+      <textevent timeoffset="180" message="Surge" />
+      <textevent timeoffset="195" message="Settle back" />
+      <textevent timeoffset="360" message="Surge" />
+      <textevent timeoffset="375" message="Settle back" />
+      <textevent timeoffset="540" message="Surge" />
+      <textevent timeoffset="555" message="Settle back" />
+      <textevent timeoffset="720" message="Surge" />
+      <textevent timeoffset="735" message="Settle back" />
+    </IntervalsT>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Easy between blocks" />
+    </SteadyState>
+    <IntervalsT Repeat="5" OnDuration="15" OffDuration="165" OnPower="1.4" OffPower="0.92">
+      <textevent timeoffset="0" message="Surge" />
+      <textevent timeoffset="15" message="Settle back" />
+      <textevent timeoffset="180" message="Surge" />
+      <textevent timeoffset="195" message="Settle back" />
+      <textevent timeoffset="360" message="Surge" />
+      <textevent timeoffset="375" message="Settle back" />
+      <textevent timeoffset="540" message="Surge" />
+      <textevent timeoffset="555" message="Settle back" />
+      <textevent timeoffset="720" message="Surge" />
+      <textevent timeoffset="735" message="Settle back" />
+    </IntervalsT>
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Cooldown>
+  </workout>
+</workout_file>

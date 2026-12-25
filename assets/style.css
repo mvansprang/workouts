@@ -91,3 +91,4 @@ html{scroll-padding-top:12px}
 .draw .rope{fill:none;stroke:var(--on);stroke-width:4;stroke-linecap:round}.draw .hurdle{fill:none;stroke:var(--on);stroke-width:4;stroke-linejoin:round}.draw .box{fill:var(--line)}
 .idx h2{margin:40px 0 14px}.idx .start{padding-left:20px;max-width:40em}.start li{margin-bottom:6px}
 .drill ol{padding-left:24px}.drill ol li{padding-left:4px}.drill ol li::marker{font-weight:600;color:var(--mark)}
+.get{margin:28px 0}.idx>.get{margin:28px 0 0}.get p{margin:0 0 8px;color:var(--soft);font-size:16px;max-width:40em}

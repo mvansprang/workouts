@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>C-V2 Varied five-minute intervals (Intermediate)</name>
+  <description>Five-minute efforts with three surges inside.
+3 × 5 min, later 4 × 5 min. RPE 8–9.
+Instructions: https://training.vsprang.nl/bike/c-v2.html#l2</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="C-V2" />
+    <tag name="Intermediate" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
+    </Warmup>
+    <SteadyState Duration="300" Power="0.75">
+      <textevent timeoffset="0" message="Steady endurance" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55">
+      <textevent timeoffset="0" message="Target 105-110 % FTP. Opener: smooth, not all-out" />
+      <textevent timeoffset="60" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy, get ready" />
+    </SteadyState>
+    <IntervalsT Repeat="2" OnDuration="30" OffDuration="60" OnPower="1.275" OffPower="0.985">
+      <textevent timeoffset="0" message="Target 125-130 % FTP. Surge" />
+      <textevent timeoffset="30" message="Target 97-100 % FTP. Hold" />
+    </IntervalsT>
+    <SteadyState Duration="30" Power="1.275">
+      <textevent timeoffset="0" message="Target 125-130 % FTP. Surge" />
+    </SteadyState>
+    <SteadyState Duration="90" Power="0.985">
+      <textevent timeoffset="0" message="Target 97-100 % FTP. Hold to the end" />
+    </SteadyState>
+    <SteadyState Duration="150" Power="0.55">
+      <textevent timeoffset="0" message="Easy" />
+    </SteadyState>
+    <IntervalsT Repeat="2" OnDuration="30" OffDuration="60" OnPower="1.275" OffPower="0.985">
+      <textevent timeoffset="0" message="Target 125-130 % FTP. Surge" />
+      <textevent timeoffset="30" message="Target 97-100 % FTP. Hold" />
+    </IntervalsT>
+    <SteadyState Duration="30" Power="1.275">
+      <textevent timeoffset="0" message="Target 125-130 % FTP. Surge" />
+    </SteadyState>
+    <SteadyState Duration="90" Power="0.985">
+      <textevent timeoffset="0" message="Target 97-100 % FTP. Hold to the end" />
+    </SteadyState>
+    <SteadyState Duration="150" Power="0.55">
+      <textevent timeoffset="0" message="Easy" />
+    </SteadyState>
+    <IntervalsT Repeat="2" OnDuration="30" OffDuration="60" OnPower="1.275" OffPower="0.985">
+      <textevent timeoffset="0" message="Target 125-130 % FTP. Surge" />
+      <textevent timeoffset="30" message="Target 97-100 % FTP. Hold" />
+    </IntervalsT>
+    <SteadyState Duration="30" Power="1.275">
+      <textevent timeoffset="0" message="Target 125-130 % FTP. Surge" />
+    </SteadyState>
+    <SteadyState Duration="90" Power="0.985">
+      <textevent timeoffset="0" message="Target 97-100 % FTP. Hold to the end" />
+    </SteadyState>
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Cooldown>
+  </workout>
+</workout_file>

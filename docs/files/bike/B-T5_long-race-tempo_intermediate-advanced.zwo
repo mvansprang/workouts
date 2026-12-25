@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>B-T5 Long race tempo (Intermediate and advanced)</name>
+  <description>Long blocks around the power of a half or full distance race.
+2 × 30 min, later 2 × 45 min. RPE 4–5.
+Instructions: https://training.vsprang.nl/bike/b-t5.html#l2</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="B-T5" />
+    <tag name="Intermediate and advanced" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
+    </Warmup>
+    <SteadyState Duration="300" Power="0.75">
+      <textevent timeoffset="0" message="Steady endurance" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1" OffPower="0.55">
+      <textevent timeoffset="0" message="Opener: smooth, not all-out" />
+      <textevent timeoffset="60" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy, get ready" />
+    </SteadyState>
+    <SteadyState Duration="1800" Power="0.805">
+      <textevent timeoffset="0" message="Target 76-85 % FTP. Race tempo, in your race position" />
+    </SteadyState>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Easy" />
+    </SteadyState>
+    <SteadyState Duration="1800" Power="0.805">
+      <textevent timeoffset="0" message="Target 76-85 % FTP. Race tempo, in your race position" />
+    </SteadyState>
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Cooldown>
+  </workout>
+</workout_file>

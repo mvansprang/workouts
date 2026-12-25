@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>C-E1 Endurance ride (Intermediate)</name>
+  <description>A long, easy ride.
+1 h 30 to 3 h 30. RPE 2–3.
+Instructions: https://training.vsprang.nl/bike/c-e1.html#l2</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="C-E1" />
+    <tag name="Intermediate" />
+  </tags>
+  <workout>
+    <SteadyState Duration="5400" Power="0.66">
+      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy and steady. Your coach sets the time" />
+    </SteadyState>
+  </workout>
+</workout_file>

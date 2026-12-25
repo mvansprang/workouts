@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>C-S2 Short sprints (Advanced)</name>
+  <description>Very short sprints with full recovery.
+8 × 10 s, later 10 × 10 s. RPE 10, fully rested.
+Instructions: https://training.vsprang.nl/bike/c-s2.html#l3</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="C-S2" />
+    <tag name="Advanced" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
+    </Warmup>
+    <SteadyState Duration="300" Power="0.75">
+      <textevent timeoffset="0" message="Steady endurance" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55">
+      <textevent timeoffset="0" message="Target 105-110 % FTP. Opener: smooth, not all-out" />
+      <textevent timeoffset="60" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy, get ready" />
+    </SteadyState>
+    <IntervalsT Repeat="7" OnDuration="10" OffDuration="240" OnPower="1.5" OffPower="0.55">
+      <textevent timeoffset="0" message="ALL-OUT, ERG mode off. Sprint. Half from a rolling start, half from low speed" />
+      <textevent timeoffset="10" message="Easy" />
+      <textevent timeoffset="250" message="ALL-OUT, ERG mode off. Sprint. Half from a rolling start, half from low speed" />
+      <textevent timeoffset="260" message="Easy" />
+      <textevent timeoffset="500" message="ALL-OUT, ERG mode off. Sprint. Half from a rolling start, half from low speed" />
+      <textevent timeoffset="510" message="Easy" />
+      <textevent timeoffset="750" message="ALL-OUT, ERG mode off. Sprint. Half from a rolling start, half from low speed" />
+      <textevent timeoffset="760" message="Easy" />
+      <textevent timeoffset="1000" message="ALL-OUT, ERG mode off. Sprint. Half from a rolling start, half from low speed" />
+      <textevent timeoffset="1010" message="Easy" />
+      <textevent timeoffset="1250" message="ALL-OUT, ERG mode off. Sprint. Half from a rolling start, half from low speed" />
+      <textevent timeoffset="1260" message="Easy" />
+      <textevent timeoffset="1500" message="ALL-OUT, ERG mode off. Sprint. Half from a rolling start, half from low speed" />
+      <textevent timeoffset="1510" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="10" Power="1.5">
+      <textevent timeoffset="0" message="ALL-OUT, ERG mode off. Sprint. Half from a rolling start, half from low speed" />
+    </SteadyState>
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Cooldown>
+  </workout>
+</workout_file>

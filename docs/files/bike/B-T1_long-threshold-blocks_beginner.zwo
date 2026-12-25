@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>B-T1 Long threshold blocks (Beginner)</name>
+  <description>Long, steady blocks at threshold.
+3 × 10 min. RPE 6–7.
+Instructions: https://training.vsprang.nl/bike/b-t1.html#l1</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="B-T1" />
+    <tag name="Beginner" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.7">
+      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
+    </Warmup>
+    <IntervalsT Repeat="2" OnDuration="60" OffDuration="60" OnPower="0.95" OffPower="0.55">
+      <textevent timeoffset="0" message="Opener: smooth, not all-out" />
+      <textevent timeoffset="60" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="120" Power="0.55">
+      <textevent timeoffset="0" message="Easy, get ready" />
+    </SteadyState>
+    <IntervalsT Repeat="2" OnDuration="600" OffDuration="300" OnPower="0.955" OffPower="0.55">
+      <textevent timeoffset="0" message="Target 91-100 % FTP. Threshold" />
+      <textevent timeoffset="600" message="Easy" />
+      <textevent timeoffset="900" message="Target 91-100 % FTP. Threshold" />
+      <textevent timeoffset="1500" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="600" Power="0.955">
+      <textevent timeoffset="0" message="Target 91-100 % FTP. Threshold" />
+    </SteadyState>
+    <Cooldown Duration="480" PowerLow="0.6" PowerHigh="0.45">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Cooldown>
+  </workout>
+</workout_file>

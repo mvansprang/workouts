@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>C-T4 Threshold repeats, short breaks (Advanced)</name>
+  <description>Shorter threshold blocks at a slightly higher power.
+4 × 8 min, later 5 × 10 min. RPE 7.
+Instructions: https://training.vsprang.nl/bike/c-t4.html#l3</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="C-T4" />
+    <tag name="Advanced" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
+    </Warmup>
+    <SteadyState Duration="300" Power="0.75">
+      <textevent timeoffset="0" message="Steady endurance" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1" OffPower="0.55">
+      <textevent timeoffset="0" message="Opener: smooth, not all-out" />
+      <textevent timeoffset="60" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy, get ready" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="480" OffDuration="180" OnPower="0.99" OffPower="0.55">
+      <textevent timeoffset="0" message="Target 97-101 % FTP. Threshold" />
+      <textevent timeoffset="480" message="Easy" />
+      <textevent timeoffset="660" message="Target 97-101 % FTP. Threshold" />
+      <textevent timeoffset="1140" message="Easy" />
+      <textevent timeoffset="1320" message="Target 97-101 % FTP. Threshold" />
+      <textevent timeoffset="1800" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="480" Power="0.99">
+      <textevent timeoffset="0" message="Target 97-101 % FTP. Threshold" />
+    </SteadyState>
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Cooldown>
+  </workout>
+</workout_file>

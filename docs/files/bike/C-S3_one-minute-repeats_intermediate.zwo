@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>C-S3 One-minute repeats (Intermediate)</name>
+  <description>Very hard one-minute efforts.
+4 × 1 min. RPE 9–10.
+Instructions: https://training.vsprang.nl/bike/c-s3.html#l2</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="C-S3" />
+    <tag name="Intermediate" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
+      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
+    </Warmup>
+    <SteadyState Duration="300" Power="0.75">
+      <textevent timeoffset="0" message="Steady endurance" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55">
+      <textevent timeoffset="0" message="Target 105-110 % FTP. Opener: smooth, not all-out" />
+      <textevent timeoffset="60" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="180" Power="0.55">
+      <textevent timeoffset="0" message="Easy, get ready" />
+    </SteadyState>
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="180" OnPower="1.425" OffPower="0.5">
+      <textevent timeoffset="0" message="Target 135-150 % FTP. Very hard" />
+      <textevent timeoffset="60" message="Easy" />
+      <textevent timeoffset="240" message="Target 135-150 % FTP. Very hard" />
+      <textevent timeoffset="300" message="Easy" />
+      <textevent timeoffset="480" message="Target 135-150 % FTP. Very hard" />
+      <textevent timeoffset="540" message="Easy" />
+    </IntervalsT>
+    <SteadyState Duration="60" Power="1.425">
+      <textevent timeoffset="0" message="Target 135-150 % FTP. Very hard" />
+    </SteadyState>
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Cooldown>
+  </workout>
+</workout_file>

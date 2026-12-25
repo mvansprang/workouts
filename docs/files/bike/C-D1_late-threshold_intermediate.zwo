@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>C-D1 Late threshold (Intermediate)</name>
+  <description>A long easy ride with threshold blocks in the last hour.
+About 2 h 20, with 2 × 10 min. Easy, then RPE 6–7.
+Instructions: https://training.vsprang.nl/bike/c-d1.html#l2</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="C-D1" />
+    <tag name="Intermediate" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.68">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Warmup>
+    <SteadyState Duration="5100" Power="0.66">
+      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy. Eat and drink from the start" />
+    </SteadyState>
+    <SteadyState Duration="600" Power="0.935">
+      <textevent timeoffset="0" message="Target 90-97 % FTP. Threshold" />
+    </SteadyState>
+    <SteadyState Duration="300" Power="0.55">
+      <textevent timeoffset="0" message="Easy" />
+    </SteadyState>
+    <SteadyState Duration="600" Power="0.935">
+      <textevent timeoffset="0" message="Target 90-97 % FTP. Threshold" />
+    </SteadyState>
+    <SteadyState Duration="600" Power="0.6">
+      <textevent timeoffset="0" message="Easy" />
+    </SteadyState>
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
+      <textevent timeoffset="0" message="Easy spin" />
+    </Cooldown>
+  </workout>
+</workout_file>

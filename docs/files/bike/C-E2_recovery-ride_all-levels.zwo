@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Coach</author>
+  <name>C-E2 Recovery ride (All levels)</name>
+  <description>A short, very easy ride.
+45 to 75 min. RPE 1–2.
+Instructions: https://training.vsprang.nl/bike/c-e2.html#l1</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="C-E2" />
+    <tag name="All levels" />
+  </tags>
+  <workout>
+    <SteadyState Duration="2700" Power="0.5">
+      <textevent timeoffset="0" message="Below 55 % FTP. Very easy. Light gear" />
+    </SteadyState>
+  </workout>
+</workout_file>

@@ -4,12 +4,16 @@ import html
 import pathlib
 import re
 import shutil
+import zipfile
 
 import drawings
+import zwo
 
 ROOT = pathlib.Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUT = ROOT / "docs"
+SITE = "https://training.vsprang.nl"
+ZIP = "files/bike-workouts-trainingpeaks.zip"
 SPORTS = {"bike": "Bike", "run": "Run", "swim": "Swim", "strength": "Strength"}
 # Order of the headings on each sport page. "A / B" puts B under the larger heading A.
 GROUPS = {
@@ -253,6 +257,22 @@ def top(up, right, sport=None):
     return f'<p class="top"><span class="crumb">{crumb}</span><span>{esc(right)}</span></p>'
 
 
+def zwo_name(w, v):
+    title = re.sub(r"[^a-z0-9]+", "-", w["title"].lower()).strip("-")
+    level = v["name"].lower().replace(" and ", "-").replace(" ", "-")
+    return f'{w["id"]}_{title}_{level}.zwo'
+
+
+def zwo_files(works):
+    """(folder, file name, text) for every bike workout and level."""
+    for w in works:
+        for v in w["levels"]:
+            about = (f'{w["summary"]}\n{v["dose"]}. {w["effort"]}.\n'
+                     f'Instructions: {SITE}/{w["sport"]}/{w["slug"]}.html#{v["keys"].split()[0]}')
+            yield (w["group"].replace(" / ", " - "), zwo_name(w, v),
+                   zwo.build(f'{w["id"]} {w["title"]} ({v["name"]})', about, [w["id"], v["name"]], v["data"]))
+
+
 def workout_page(w, cues):
     sport, lv, up = w["sport"], w["levels"], "../"
     b = [f'<header class="band"><div class="in">{top(up, w["id"], sport)}<h1>{esc(w["title"])}</h1><p class="sum">{esc(w["summary"])}</p>']
@@ -293,6 +313,11 @@ def workout_page(w, cues):
         for i, v in enumerate(lv):
             inner = swim_html(v["data"]) if sport == "swim" else steps_html(v["data"])
             b.append(f'<ol class="lv steps" data-l="{v["keys"]}"{" hidden" if i else ""}>{inner}</ol>')
+        if sport == "bike":
+            for i, v in enumerate(lv):
+                b.append(f'<div class="lv get" data-l="{v["keys"]}"{" hidden" if i else ""}><p class="go"><a href="../files/bike/{zwo_name(w, v)}" download>'
+                         f'Download for TrainingPeaks</a></p><p>{esc(v["name"])}, .zwo file. In TrainingPeaks, open the Workout Library, '
+                         f'click ⋮ next to a folder and choose Import Workout. The targets follow your FTP there.</p></div>')
     else:
         b.append(f'<h2>What to do</h2><p>{esc(rule)}</p><ol class="ex">')
         for name, dose, *cue in ex:
@@ -445,6 +470,10 @@ def card(w):
 
 def sport_page(sport, works, libs):
     b, big = [], None
+    if sport == "bike":
+        b.append(f'<div class="get"><p class="go"><a href="../{ZIP}" download>Download all for TrainingPeaks</a></p><p>A .zip with a .zwo file for every '
+                 'workout and level, sorted in folders. Unzip it first. In the TrainingPeaks Workout Library, click ⋮ next to a folder, choose '
+                 'Import Workout and select several files at once.</p></div>')
     for g in GROUPS[sport]:
         ws = [w for w in works if w["group"] == g]
         if not ws:
@@ -497,6 +526,13 @@ def main():
         cname.write_text(domain)
     for w in works:
         write(f'{w["sport"]}/{w["slug"]}.html', workout_page(w, cues))
+    bundle = OUT / ZIP
+    bundle.parent.mkdir()
+    with zipfile.ZipFile(bundle, "w") as z:
+        for folder, name, text in zwo_files([w for w in works if w["sport"] == "bike"]):
+            write(f"files/bike/{name}", text)
+            # a fixed date, so that the zip only changes when a workout does
+            z.writestr(zipfile.ZipInfo(f"{folder}/{name}", (2026, 1, 1, 0, 0, 0)), text, zipfile.ZIP_DEFLATED)
     for w in libs:
         folder = f'instructions/{w["sport"]}'
         if w.get("pages") == "yes":
