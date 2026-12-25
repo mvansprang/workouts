@@ -53,8 +53,18 @@ b{font-weight:600}ol,ul{margin:0;padding:0}
 .home h1{padding-bottom:0}.home h2{margin:28px 0 12px}.home .list{padding-bottom:0}.home main{padding-bottom:48px}
 .two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .idx{padding-bottom:48px}.idx h3{font-size:18px;font-weight:600;margin:24px 0 0;color:var(--mark)}
-.rows{list-style:none}.rows a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:13px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
-.rows b{font-size:18px}.rows a:hover b{color:var(--mark)}.rows .id,.rows .s{color:var(--soft)}.rows .s{grid-column:1/-1;font-size:16px}
+.idx h2{font-size:34px}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
+.cards a{display:grid;grid-template-rows:96px 1fr;height:100%;border:1px solid var(--rule);border-radius:8px;overflow:hidden;color:var(--ink);text-decoration:none;transition:border-color .15s}
+.cards a:hover{border-color:var(--mark)}.cards a:hover .txt b{color:var(--mark)}
+.pic{background:var(--field);color:#fff;padding:14px 14px 0;display:block}.pic .chart{height:100%}
+.count{display:flex;align-items:baseline;gap:8px;font-size:17px}.count b{font:600 60px/1 "Barlow Condensed",sans-serif}
+.txt{display:grid;align-content:start;gap:3px;padding:12px 14px 14px;position:relative}
+.txt b{font:600 25px/1.1 "Barlow Condensed",sans-serif;padding-right:64px}
+.txt .id{position:absolute;top:14px;right:14px;color:var(--soft);font-size:14px}
+.txt .s{color:var(--soft);font-size:16px;line-height:1.4}.txt .m{font-weight:600;font-size:16px}
+.lvls{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lvls i{font-style:normal;font-size:14px;line-height:1.3;padding:3px 9px;border:1px solid var(--mark);color:var(--mark);border-radius:99px}
+@media(prefers-reduced-motion:reduce){.cards a{transition:none}}
 .cols a{color:var(--mark)}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 nav a{color:#fff;text-decoration:none;border:1.5px solid #fff;border-radius:4px;padding:9px 12px;font-size:16px}

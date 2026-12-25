@@ -150,7 +150,7 @@ def is_hard(x):
     return x["kind"] == "steady" and sum(x["p"]) / len(x["p"]) >= (76 if x["ref"] == "ftp" else 88)
 
 
-def chart(segs, label):
+def chart(segs, label=None):
     W, H, top = 1000, 260, 130
     tot, x, bars = sum(s["s"] for s in segs), 0, []
 
@@ -165,7 +165,8 @@ def chart(segs, label):
         g = min(1.5, w * .15)
         bars.append(f'<path class="{cls}" d="M{x + g:.1f} {H}V{y(a):.1f}L{x + w - g:.1f} {y(b):.1f}V{H}z"/>')
         x += w
-    return (f'<svg class="chart" viewBox="0 0 {W} {H}" preserveAspectRatio="none" role="img" aria-label="{esc(label)}">'
+    about = f'role="img" aria-label="{esc(label)}"' if label else 'aria-hidden="true"'
+    return (f'<svg class="chart" viewBox="0 0 {W} {H}" preserveAspectRatio="none" {about}>'
             + "".join(bars) + f'<path class="line" d="M0 {y(100):.1f}H{W}"/></svg>')
 
 
@@ -339,12 +340,39 @@ def library_page(w):
     return shell(w["title"], w["summary"], w["sport"], body, "../../")
 
 
-def span(w):
+def swim_segs(rows):
+    """Swim rows as chart segments: width is distance, height a rough picture of the effort."""
+    fixed = {"Easy": 55, "Up to CSS": 85, "All-out": 130}
+    out = []
+    for dose, _, tgt in rows:
+        m = re.fullmatch(r"(?:(\d+) × )?(\d+) m", dose)
+        off = [int(x) for x in re.findall(r"[+-]?\d+", tgt)] if tgt.startswith("CSS") else []
+        p = fixed.get(tgt) or (100 - 3 * sum(off) / len(off) if off else 100 if tgt == "CSS" else 118)
+        out += [{"kind": "easy" if tgt in fixed and tgt != "All-out" or "+8" in tgt else "work", "p": [p], "s": int(m[2]), "ref": "css"}] * int(m[1] or 1)
+    return out
+
+
+def card(w):
+    """A clickable block for the overview: picture, name, length, effort and levels."""
+    if w["levels"]:
+        v = w["levels"][0]
+        if w["sport"] == "swim":
+            pic = chart(swim_segs(v["data"]))
+            sizes = [swim_metres(x["data"]) for x in w["levels"]]
+            size = f"{min(sizes)}–{max(sizes)} m" if len(set(sizes)) > 1 else f"{sizes[0]} m"
+        else:
+            pic = chart(flatten(v["data"]))
+            sizes = [sum(s["s"] for s in flatten(x["data"])) for x in w["levels"]]
+            size = total(min(sizes)) + (f" to {total(max(sizes))}" if total(min(sizes)) != total(max(sizes)) else "")
+    else:
+        pic = f'<span class="count"><b>{len(w["exercises"][1])}</b> exercises</span>'
+        size = w["time"]
+        w = w | {"summary": "With " + ", ".join(e[0].split(",")[0].lower() for e in w["exercises"][1][1:5]) + " and more."}
     keys = " ".join(v["keys"] for v in w["levels"]).split()
-    names = {"l1": "Beginner", "l2": "Intermediate", "l3": "Advanced"}
-    if not keys:
-        return ""
-    return "All levels" if len(set(keys)) == 3 else names[keys[0]] if len(set(keys)) == 1 else f"{names[keys[0]]} and {names[keys[-1]].lower()}"
+    levels = "".join(f"<i>{n}</i>" for k, n in (("l1", "Beginner"), ("l2", "Intermediate"), ("l3", "Advanced")) if k in keys)
+    return (f'<li><a href="{w["slug"]}.html"><span class="pic">{pic}</span><span class="txt"><span class="id">{esc(w["id"])}</span>'
+            f'<b>{esc(w["title"])}</b><span class="s">{esc(w["summary"])}</span><span class="m">{esc(size)} · {esc(w["effort"])}</span>'
+            + (f'<span class="lvls">{levels}</span>' if levels else "") + "</span></a></li>")
 
 
 def sport_page(sport, works, libs):
@@ -359,14 +387,11 @@ def sport_page(sport, works, libs):
             big = head
         if sub:
             b.append(f"<h3>{esc(sub)}</h3>")
-        b.append('<ul class="rows">' + "".join(
-            f'<li><a href="{w["slug"]}.html"><b>{esc(w["title"])}</b><span class="id">{esc(w["id"])}</span>'
-            f'<span class="s">{esc(w["summary"])}</span>' + (f'<span class="s">{span(w)}</span>' if w["levels"] else "") + "</a></li>"
-            for w in ws) + "</ul>")
+        b.append(f'<ul class="cards">{"".join(map(card, ws))}</ul>')
     if libs:
-        b.append("<h2>Instructions</h2>" + '<ul class="rows">' + "".join(
-            f'<li><a href="../instructions/{sport}/{w["slug"]}.html"><b>{esc(w["title"])}</b><span class="id"></span>'
-            f'<span class="s">{esc(w["summary"])}</span></a></li>' for w in libs) + "</ul>")
+        b.append('<h2>Instructions</h2><ul class="list">' + "".join(
+            f'<li><a href="../instructions/{sport}/{w["slug"]}.html"><b>{esc(w["title"])}</b><em>{esc(w["summary"])}</em></a></li>'
+            for w in libs) + "</ul>")
     body = (f'<header class="band"><div class="in">{top("../", f"{len(works)} workouts")}<h1>{SPORTS[sport]} workouts</h1></div></header>'
             f'<main class="in idx">{"".join(b)}</main>')
     return shell(f"{SPORTS[sport]} workouts", f"All {sport} workouts, by goal and level.", sport, body, "../")
