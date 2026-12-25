@@ -47,4 +47,12 @@ b{font-weight:600}ol,ul{margin:0;padding:0}
 .home h1{padding-block:40px 24px}.list{display:grid;gap:8px;padding-bottom:48px}
 .list a{display:grid;gap:2px;padding:18px 20px;background:var(--field);color:#fff;text-decoration:none;border-radius:4px}
 .list b{font:600 32px/1.05 "Barlow Condensed",sans-serif}.list em{font-style:normal}
+.home h2{margin-top:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+nav a{color:#fff;text-decoration:none;border:1.5px solid #fff;border-radius:4px;padding:9px 12px;font-size:16px}
+html{scroll-padding-top:12px}
+.lib h2{margin-top:44px}.lib h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:20px;font-weight:600;line-height:1.25;margin:28px 0 8px;padding-top:20px;border-top:1px solid var(--rule)}
+.lib h3 b{color:var(--mark)}.lib h3:target span{color:var(--mark)}
+.lib p{margin:0 0 8px;max-width:40em}.lib ul{padding-left:20px;max-width:40em}.lib li{margin-bottom:5px}
+.links{display:flex;flex-wrap:wrap;gap:0 16px;align-items:baseline}.links span{font-weight:600}.links a{color:var(--mark);padding-block:9px}
 @media(max-width:480px){.step{grid-template-columns:72px minmax(0,1fr) auto}.ref{display:none}}

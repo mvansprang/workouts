@@ -5,6 +5,12 @@ import html, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / "docs"
 SPORTS = {"bike": "Bike", "run": "Run", "swim": "Swim", "strength": "Strength"}
+TEXT = {
+    "en": {"all": "All workouts", "find": "Go to", "n": "exercises",
+           "foot": "Follow your coach's plan if it differs from this page."},
+    "nl": {"all": "Alle workouts", "find": "Ga naar", "n": "drills",
+           "foot": "Volg het plan van je coach als dat afwijkt van deze pagina."},
+}
 esc = html.escape
 
 
@@ -106,11 +112,19 @@ def steps_html(tree, sport):
 
 
 def load(path):
-    head, *secs_ = re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)
+    src = path.read_text(encoding="utf-8")
+    first, _, rest = src.partition("\n\n")
+    head, *secs_ = re.split(r"^## ", src, flags=re.M)
+    if re.search(r"^kind: library$", first, re.M):
+        head = first
     w = {k.strip(): v.strip() for k, v in (l.split(":", 1) for l in head.strip().splitlines())}
     if w["sport"] not in SPORTS:
         raise ValueError(f"{path.name}: unknown sport")
-    w |= {"slug": path.stem, "levels": [], "exercises": None, "text": []}
+    w |= {"slug": path.stem, "lang": w.get("lang", "en")}
+    if w.get("kind") == "library":
+        w["body"] = rest
+        return w
+    w |= { "levels": [], "exercises": None, "text": []}
     for s in secs_:
         title, _, body = s.partition("\n")
         lines = [l for l in body.strip().splitlines() if l.strip()]
@@ -124,10 +138,58 @@ def load(path):
     return w
 
 
-def shell(title, desc, cls, body, script=True):
+def links(text):
+    out = []
+    for name, url in re.findall(r"\[([^\]]+)\]\((https://[^)\s]+)\)", text):
+        out.append(f'<a href="{esc(url)}">{esc(name)}</a>')
+    if not out:
+        raise ValueError(f"no link in: {text}")
+    return "".join(out)
+
+
+def library_page(w):
+    """'## ' starts a group, '### anchor | name | dose' an exercise, then text, '- ' points, 'Label: [name](url)'."""
+    t, b, jump, in_ul = TEXT[w["lang"]], [], [], False
+
+    def close():
+        nonlocal in_ul
+        if in_ul:
+            b.append("</ul>")
+        in_ul = False
+
+    for line in filter(None, map(str.strip, w["body"].splitlines())):
+        if line.startswith("- "):
+            if not in_ul:
+                b.append("<ul>")
+                in_ul = True
+            b.append(f"<li>{esc(line[2:])}</li>")
+            continue
+        close()
+        if line.startswith("### "):
+            slug, name, *dose = (x.strip() for x in line[4:].split("|"))
+            jump.append((slug, name))
+            b.append(f'<h3 id="{esc(slug)}"><span>{esc(name)}</span>' + (f"<b>{esc(dose[0])}</b>" if dose else "") + "</h3>")
+        elif line.startswith("## "):
+            b.append(f"<h2>{esc(line[3:])}</h2>")
+        elif m := re.match(r"(Video|Uitleg|More): (.+)", line):
+            b.append(f'<p class="links"><span>{m[1]}</span>{links(m[2])}</p>')
+        else:
+            b.append(f"<p>{esc(line)}</p>")
+    close()
+    if len({s for s, _ in jump}) != len(jump):
+        raise ValueError(f'{w["slug"]}: duplicate anchor')
+    nav = "".join(f'<a href="#{esc(s)}">{esc(re.sub(r" \(.*\)$", "", n))}</a>' for s, n in jump)
+    body = (f'<header class="band"><div class="in"><p class="top"><a href="index.html">{t["all"]}</a><span>{esc(w["id"])}</span></p>'
+            f'<h1>{esc(w["title"])}</h1><p class="sum">{esc(w["summary"])}</p><p class="dose">{len(jump)} {t["n"]}</p>'
+            f'<nav aria-label="{t["find"]}">{nav}</nav></div></header>'
+            f'<main class="in lib">{"".join(b)}<p class="foot">{esc(t["foot"])}</p></main>')
+    return shell(w["title"], w["summary"], w["sport"], body, False, w["lang"])
+
+
+def shell(title, desc, cls, body, script=True, lang="en"):
     js = '<script src="assets/page.js"></script>' if script else ""
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{esc(title)}</title>
+<html lang="{lang}"><head><meta charset="utf-8"><title>{esc(title)}</title>
 <meta name="claude:search" content="{esc(desc)}">
 <meta name="description" content="{esc(desc)}"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -179,12 +241,18 @@ def main():
     (OUT / ".nojekyll").touch()
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
     for w in works:
-        (OUT / f'{w["slug"]}.html').write_text(workout_page(w), encoding="utf-8")
-    items = "".join(f'<li><a class="{w["sport"]}" href="{w["slug"]}.html"><span>{SPORTS[w["sport"]]} · {esc(w["id"])}</span>'
-                    f'<b>{esc(w["title"])}</b><em>{esc(w["summary"])}</em></a></li>' for w in works)
-    (OUT / "index.html").write_text(shell("Workout library", "Workout instructions for athletes, one page per workout.", "home",
-        f'<main class="in"><h1>Workout library</h1><ul class="list">{items}</ul></main>', False), encoding="utf-8")
-    print(f"{len(works)} workouts built")
+        (OUT / f'{w["slug"]}.html').write_text((library_page if w.get("kind") == "library" else workout_page)(w), encoding="utf-8")
+    def cards(ws):
+        return '<ul class="list">' + "".join(
+            f'<li lang="{w["lang"]}"><a class="{w["sport"]}" href="{w["slug"]}.html"><span>{SPORTS[w["sport"]]} · {esc(w["id"])}</span>'
+            f'<b>{esc(w["title"])}</b><em>{esc(w["summary"])}</em></a></li>' for w in ws) + "</ul>"
+
+    libs = [w for w in works if w.get("kind") == "library"]
+    body = (f'<main class="in"><h1>Workout library</h1>{cards([w for w in works if w not in libs])}'
+            f'<h2>Technique and exercises</h2>{cards(libs)}</main>')
+    (OUT / "index.html").write_text(shell("Workout library", "Workout instructions for athletes, one page per workout.",
+                                          "home", body, False), encoding="utf-8")
+    print(f"{len(works)} pages built")
 
 
 if __name__ == "__main__":
