@@ -13,7 +13,8 @@ Instructions: https://training.vsprang.nl/bike/c-g3.html#l2</description>
   </tags>
   <workout>
     <SteadyState Duration="3600" Power="0.66" />
-    <IntervalsT Repeat="1" OnDuration="1800" OffDuration="900" OnPower="0.83" OffPower="0.66" />
+    <SteadyState Duration="1800" Power="0.83" />
+    <SteadyState Duration="900" Power="0.66" />
     <SteadyState Duration="1800" Power="0.83" />
     <SteadyState Duration="2700" Power="0.66" />
   </workout>

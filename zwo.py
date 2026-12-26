@@ -49,8 +49,12 @@ def add_tree(out, tree, top=True):
             room = after["s"] - MIN_EASY if after.get("kind") in ("easy", "cooldown") else 0
             alone = off["skip"] and off["s"] - room > 180  # too long to absorb: the last effort becomes a step of its own
             full = x["n"] - alone
-            element(out, "IntervalsT", Repeat=str(full), OnDuration=str(on["s"]), OffDuration=str(off["s"]),
-                    OnPower=num(power(on)), OffPower=num(power(off)), Cadence=cadence(on), CadenceResting=cadence(off))
+            if full == 1:
+                add_step(out, on, False)
+                add_step(out, off, False)
+            else:
+                element(out, "IntervalsT", Repeat=str(full), OnDuration=str(on["s"]), OffDuration=str(off["s"]),
+                        OnPower=num(power(on)), OffPower=num(power(off)), Cadence=cadence(on), CadenceResting=cadence(off))
             if alone:
                 add_step(out, on, False)
             spare = off["s"] if off["skip"] and not alone else 0
