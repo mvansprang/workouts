@@ -4,6 +4,7 @@
   <name>C-D2 Late VO2max (Advanced)</name>
   <description>Hard intervals after a long easy ride.
 4 × 4 min after about 2000 kJ. Easy, then RPE 8–9.
+4 min: 106–112 % FTP. Hard
 Instructions: https://training.vsprang.nl/bike/c-d2.html#l3</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,25 +12,9 @@ Instructions: https://training.vsprang.nl/bike/c-d2.html#l3</description>
     <tag name="Advanced" />
   </tags>
   <workout>
-    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.68">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Warmup>
-    <SteadyState Duration="9000" Power="0.66">
-      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy, until you have done about 2000 kJ" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="240" OffDuration="180" OnPower="1.09" OffPower="0.55">
-      <textevent timeoffset="0" message="Target 106-112 % FTP. Hard" />
-      <textevent timeoffset="240" message="Easy" />
-      <textevent timeoffset="420" message="Target 106-112 % FTP. Hard" />
-      <textevent timeoffset="660" message="Easy" />
-      <textevent timeoffset="840" message="Target 106-112 % FTP. Hard" />
-      <textevent timeoffset="1080" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="240" Power="1.09">
-      <textevent timeoffset="0" message="Target 106-112 % FTP. Hard" />
-    </SteadyState>
-    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Cooldown>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.68" />
+    <SteadyState Duration="9000" Power="0.66" />
+    <IntervalsT Repeat="4" OnDuration="240" OffDuration="180" OnPower="1.09" OffPower="0.55" />
+    <Cooldown Duration="420" PowerLow="0.65" PowerHigh="0.45" />
   </workout>
 </workout_file>

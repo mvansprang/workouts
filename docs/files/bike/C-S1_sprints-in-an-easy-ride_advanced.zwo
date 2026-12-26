@@ -4,6 +4,7 @@
   <name>C-S1 Sprints in an easy ride (Advanced)</name>
   <description>A two-hour easy ride with a few 30-second sprints.
 2 h with 4 × 30 s. Easy, with a few all-out sprints.
+30 s: all-out, harder than the target shown (ERG mode off)
 Instructions: https://training.vsprang.nl/bike/c-s1.html#l3</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,27 +12,10 @@ Instructions: https://training.vsprang.nl/bike/c-s1.html#l3</description>
     <tag name="Advanced" />
   </tags>
   <workout>
-    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.68">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Warmup>
-    <SteadyState Duration="3000" Power="0.66">
-      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy endurance" />
-    </SteadyState>
-    <IntervalsT Repeat="4" OnDuration="30" OffDuration="300" OnPower="1.5" OffPower="0.55">
-      <textevent timeoffset="0" message="ALL-OUT, ERG mode off" />
-      <textevent timeoffset="30" message="Easy" />
-      <textevent timeoffset="330" message="ALL-OUT, ERG mode off" />
-      <textevent timeoffset="360" message="Easy" />
-      <textevent timeoffset="660" message="ALL-OUT, ERG mode off" />
-      <textevent timeoffset="690" message="Easy" />
-      <textevent timeoffset="990" message="ALL-OUT, ERG mode off" />
-      <textevent timeoffset="1020" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="1680" Power="0.66">
-      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy endurance" />
-    </SteadyState>
-    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Cooldown>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.68" />
+    <SteadyState Duration="3000" Power="0.66" />
+    <IntervalsT Repeat="4" OnDuration="30" OffDuration="300" OnPower="1.5" OffPower="0.55" />
+    <SteadyState Duration="1680" Power="0.66" />
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45" />
   </workout>
 </workout_file>

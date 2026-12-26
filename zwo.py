@@ -2,8 +2,9 @@
 import re
 import xml.etree.ElementTree as ET
 
-# All-out efforts need a number: 150 % FTP, as in the coaching framework. The message tells the athlete to go harder.
+# All-out efforts need a number: 150 % FTP, as in the coaching framework. The description tells the athlete to go harder.
 MAX_POWER = 1.5
+MIN_EASY = 300  # an easy part after a set keeps at least 5 min
 
 
 def num(x):
@@ -19,58 +20,48 @@ def cadence(step):
     return str(round((int(m[1]) + int(m[2])) / 2)) if m else None
 
 
-def message(step):
-    lead = ""
-    if step["kind"] == "max":
-        lead = "ALL-OUT, ERG mode off"
-    elif step["text"]:
-        lead = step["text"]
-    elif len(step["p"]) > 1 and step["kind"] not in ("warmup", "cooldown"):
-        lead = f'Target {step["p"][0]}-{step["p"][1]} % FTP'
-    parts = [p for p in (lead, step["note"]) if p and p != "All-out"]
-    return ". ".join(parts).replace("–", "-")
+def element(parent, tag, **attrs):
+    # no <textevent>: TrainingPeaks shows it as code ("!TextEvents:{...}") in the workout
+    ET.SubElement(parent, tag, {k: v for k, v in attrs.items() if v is not None})
 
 
-def element(parent, tag, events, **attrs):
-    el = ET.SubElement(parent, tag, {k: v for k, v in attrs.items() if v is not None})
-    for at, text in events:
-        ET.SubElement(el, "textevent", timeoffset=str(at), message=text)
-
-
-def add_step(out, s, edge):
+def add_step(out, s, edge, less=0):
     """edge: the first or last step of the workout. Elsewhere a warm-up or cool-down has to be a plain ramp."""
+    seconds = str(s["s"] - less)
     if s["kind"] in ("warmup", "cooldown") and len(s["p"]) == 2:
         tag = {"warmup": "Warmup", "cooldown": "Cooldown"}[s["kind"]] if edge else "Ramp"
-        element(out, tag, [(0, message(s))], Duration=str(s["s"]), PowerLow=num(s["p"][0] / 100), PowerHigh=num(s["p"][1] / 100))
+        element(out, tag, Duration=seconds, PowerLow=num(s["p"][0] / 100), PowerHigh=num(s["p"][1] / 100))
     else:
-        element(out, "SteadyState", [(0, message(s))], Duration=str(s["s"]), Power=num(power(s)), Cadence=cadence(s))
+        element(out, "SteadyState", Duration=seconds, Power=num(power(s)), Cadence=cadence(s))
 
 
-def add_intervals(out, n, on, off):
-    cycle = on["s"] + off["s"]
-    shown = range(n) if cycle >= 180 else range(1)  # don't flood the screen in short intervals
-    events = [e for i in shown for e in ((i * cycle, message(on)), (i * cycle + on["s"], message(off)))]
-    element(out, "IntervalsT", events, Repeat=str(n), OnDuration=str(on["s"]), OffDuration=str(off["s"]),
-            OnPower=num(power(on)), OffPower=num(power(off)), Cadence=cadence(on), CadenceResting=cadence(off))
+def is_pair(x):
+    return "n" in x and x["n"] > 1 and len(x["kids"]) == 2 and not any("n" in k or "head" in k for k in x["kids"]) and not x["kids"][0]["skip"]
 
 
 def add_tree(out, tree, top=True):
+    tree = [x for x in tree if "head" not in x]
+    spare = 0  # recovery after the last effort, which the page leaves out but an interval block always has
     for i, x in enumerate(tree):
-        if "head" in x:
-            continue
-        if "n" not in x:
-            add_step(out, x, top and i in (0, len(tree) - 1))
-            continue
-        kids, n = x["kids"], x["n"]
-        if len(kids) == 2 and not any("n" in k for k in kids) and not kids[0]["skip"]:
-            full = n - 1 if kids[1]["skip"] else n  # the last recovery is left out: the last effort follows on its own
-            if full > 1:
-                add_intervals(out, full, *kids)
-                if full < n:
-                    add_step(out, kids[0], False)
-                continue
-        for r in range(n):
-            add_tree(out, [k for k in kids if not (r == n - 1 and k.get("skip"))], top=False)
+        if is_pair(x):
+            on, off = x["kids"]
+            after = tree[i + 1] if i + 1 < len(tree) else {}
+            room = after["s"] - MIN_EASY if after.get("kind") in ("easy", "cooldown") else 0
+            alone = off["skip"] and off["s"] - room > 180  # too long to absorb: the last effort becomes a step of its own
+            full = x["n"] - alone
+            element(out, "IntervalsT", Repeat=str(full), OnDuration=str(on["s"]), OffDuration=str(off["s"]),
+                    OnPower=num(power(on)), OffPower=num(power(off)), Cadence=cadence(on), CadenceResting=cadence(off))
+            if alone:
+                add_step(out, on, False)
+            spare = off["s"] if off["skip"] and not alone else 0
+        elif "n" in x:
+            for r in range(x["n"]):
+                add_tree(out, [k for k in x["kids"] if not (r == x["n"] - 1 and k.get("skip"))], top=False)
+            spare = 0
+        else:
+            easy = x["kind"] in ("easy", "cooldown")
+            add_step(out, x, top and i in (0, len(tree) - 1), min(spare, max(0, x["s"] - MIN_EASY)) if easy else 0)
+            spare = 0
 
 
 def build(name, description, tags, tree):

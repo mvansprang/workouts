@@ -4,6 +4,8 @@
   <name>C-R3 Climb finish (Advanced)</name>
   <description>Six minutes at threshold, then two minutes much harder.
 3 × 8 min. RPE 9.
+6 min: 98–102 % FTP. Climb
+2 min: 115–120 % FTP. To the top
 Instructions: https://training.vsprang.nl/bike/c-r3.html#l3</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,45 +13,18 @@ Instructions: https://training.vsprang.nl/bike/c-r3.html#l3</description>
     <tag name="Advanced" />
   </tags>
   <workout>
-    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
-      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
-    </Warmup>
-    <SteadyState Duration="300" Power="0.75">
-      <textevent timeoffset="0" message="Steady endurance" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55">
-      <textevent timeoffset="0" message="Target 105-110 % FTP. Opener: smooth, not all-out" />
-      <textevent timeoffset="60" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="180" Power="0.55">
-      <textevent timeoffset="0" message="Easy, get ready" />
-    </SteadyState>
-    <SteadyState Duration="360" Power="1">
-      <textevent timeoffset="0" message="Target 98-102 % FTP. Climb" />
-    </SteadyState>
-    <SteadyState Duration="120" Power="1.175">
-      <textevent timeoffset="0" message="Target 115-120 % FTP. To the top" />
-    </SteadyState>
-    <SteadyState Duration="360" Power="0.55">
-      <textevent timeoffset="0" message="Easy" />
-    </SteadyState>
-    <SteadyState Duration="360" Power="1">
-      <textevent timeoffset="0" message="Target 98-102 % FTP. Climb" />
-    </SteadyState>
-    <SteadyState Duration="120" Power="1.175">
-      <textevent timeoffset="0" message="Target 115-120 % FTP. To the top" />
-    </SteadyState>
-    <SteadyState Duration="360" Power="0.55">
-      <textevent timeoffset="0" message="Easy" />
-    </SteadyState>
-    <SteadyState Duration="360" Power="1">
-      <textevent timeoffset="0" message="Target 98-102 % FTP. Climb" />
-    </SteadyState>
-    <SteadyState Duration="120" Power="1.175">
-      <textevent timeoffset="0" message="Target 115-120 % FTP. To the top" />
-    </SteadyState>
-    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Cooldown>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75" />
+    <SteadyState Duration="300" Power="0.75" />
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55" />
+    <SteadyState Duration="180" Power="0.55" />
+    <SteadyState Duration="360" Power="1" />
+    <SteadyState Duration="120" Power="1.175" />
+    <SteadyState Duration="360" Power="0.55" />
+    <SteadyState Duration="360" Power="1" />
+    <SteadyState Duration="120" Power="1.175" />
+    <SteadyState Duration="360" Power="0.55" />
+    <SteadyState Duration="360" Power="1" />
+    <SteadyState Duration="120" Power="1.175" />
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45" />
   </workout>
 </workout_file>

@@ -4,6 +4,7 @@
   <name>C-G4 Steep gravel climbs (Advanced)</name>
   <description>Hard seated climbs on loose ground, after a long easy ride.
 6 × 3 min after 2 h. Easy, then RPE 8–9.
+3 min: 106–112 % FTP. Seated on a loose climb, 60–70 rpm
 Instructions: https://training.vsprang.nl/bike/c-g4.html#l3</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,26 +12,8 @@ Instructions: https://training.vsprang.nl/bike/c-g4.html#l3</description>
     <tag name="Advanced" />
   </tags>
   <workout>
-    <SteadyState Duration="7200" Power="0.66">
-      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy. Eat and drink" />
-    </SteadyState>
-    <IntervalsT Repeat="5" OnDuration="180" OffDuration="240" OnPower="1.09" OffPower="0.55" Cadence="65">
-      <textevent timeoffset="0" message="Target 106-112 % FTP. Seated on a loose climb, 60-70 rpm" />
-      <textevent timeoffset="180" message="Easy" />
-      <textevent timeoffset="420" message="Target 106-112 % FTP. Seated on a loose climb, 60-70 rpm" />
-      <textevent timeoffset="600" message="Easy" />
-      <textevent timeoffset="840" message="Target 106-112 % FTP. Seated on a loose climb, 60-70 rpm" />
-      <textevent timeoffset="1020" message="Easy" />
-      <textevent timeoffset="1260" message="Target 106-112 % FTP. Seated on a loose climb, 60-70 rpm" />
-      <textevent timeoffset="1440" message="Easy" />
-      <textevent timeoffset="1680" message="Target 106-112 % FTP. Seated on a loose climb, 60-70 rpm" />
-      <textevent timeoffset="1860" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="180" Power="1.09" Cadence="65">
-      <textevent timeoffset="0" message="Target 106-112 % FTP. Seated on a loose climb, 60-70 rpm" />
-    </SteadyState>
-    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Cooldown>
+    <SteadyState Duration="7200" Power="0.66" />
+    <IntervalsT Repeat="6" OnDuration="180" OffDuration="240" OnPower="1.09" OffPower="0.55" Cadence="65" />
+    <Cooldown Duration="360" PowerLow="0.65" PowerHigh="0.45" />
   </workout>
 </workout_file>

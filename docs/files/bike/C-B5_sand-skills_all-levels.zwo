@@ -4,6 +4,7 @@
   <name>C-B5 Sand skills (All levels)</name>
   <description>An hour on the beach to practise your technique.
 60 min. RPE 2–5.
+1 h: Below 90 % FTP. On the beach: entries and exits, reading the sand, riding in an echelon. Get off, run and get back on 10 times
 Instructions: https://training.vsprang.nl/bike/c-b5.html#l1</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,8 +12,6 @@ Instructions: https://training.vsprang.nl/bike/c-b5.html#l1</description>
     <tag name="All levels" />
   </tags>
   <workout>
-    <SteadyState Duration="3600" Power="0.7">
-      <textevent timeoffset="0" message="Below 90 % FTP. On the beach: entries and exits, reading the sand, riding in an echelon. Get off, run and get back on 10 times" />
-    </SteadyState>
+    <SteadyState Duration="3600" Power="0.7" />
   </workout>
 </workout_file>

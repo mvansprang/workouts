@@ -264,11 +264,24 @@ def zwo_name(w, v):
     return f'{w["id"]}_{title}_{level}.zwo'
 
 
+def zwo_targets(tree):
+    """The main efforts in words: the file itself has one number per step and no text."""
+    lines = []
+    for x in flatten(tree):
+        if x["kind"] in ("warmup", "cooldown") or x["note"].startswith(("Opener", "Easy", "Steady endurance")) and not x["text"]:
+            continue
+        aim = "all-out, harder than the target shown (ERG mode off)" if x["kind"] == "max" else x["text"] or f'{"–".join(map(str, x["p"]))} % FTP'
+        line = f'{dur(x)}: {aim}' + (f'. {x["note"]}' if x["note"] and x["note"] != "All-out" else "")
+        if line not in lines:
+            lines.append(line)
+    return "".join(f"{l}\n" for l in lines)
+
+
 def zwo_files(works):
     """(folder, file name, text) for every bike workout and level."""
     for w in works:
         for v in w["levels"]:
-            about = (f'{w["summary"]}\n{v["dose"]}. {w["effort"]}.\n'
+            about = (f'{w["summary"]}\n{v["dose"]}. {w["effort"]}.\n{zwo_targets(v["data"])}'
                      f'Instructions: {SITE}/{w["sport"]}/{w["slug"]}.html#{v["keys"].split()[0]}')
             yield (w["group"].replace(" / ", " - "), zwo_name(w, v),
                    zwo.build(f'{w["id"]} {w["title"]} ({v["name"]})', about, [w["id"], v["name"]], v["data"]))

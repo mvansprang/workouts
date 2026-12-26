@@ -4,6 +4,7 @@
   <name>B-V2 Five-minute intervals (Intermediate and advanced)</name>
   <description>Hard five-minute efforts with short breaks.
 4 × 5 min, later 6 × 5 min. RPE 8–9.
+5 min: 106–115 % FTP. Hard
 Instructions: https://training.vsprang.nl/bike/b-v2.html#l2</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,32 +12,11 @@ Instructions: https://training.vsprang.nl/bike/b-v2.html#l2</description>
     <tag name="Intermediate and advanced" />
   </tags>
   <workout>
-    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
-      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
-    </Warmup>
-    <SteadyState Duration="300" Power="0.75">
-      <textevent timeoffset="0" message="Steady endurance" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55">
-      <textevent timeoffset="0" message="Target 105-110 % FTP. Opener: smooth, not all-out" />
-      <textevent timeoffset="60" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="180" Power="0.55">
-      <textevent timeoffset="0" message="Easy, get ready" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="300" OffDuration="150" OnPower="1.105" OffPower="0.55">
-      <textevent timeoffset="0" message="Target 106-115 % FTP. Hard" />
-      <textevent timeoffset="300" message="Easy" />
-      <textevent timeoffset="450" message="Target 106-115 % FTP. Hard" />
-      <textevent timeoffset="750" message="Easy" />
-      <textevent timeoffset="900" message="Target 106-115 % FTP. Hard" />
-      <textevent timeoffset="1200" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="300" Power="1.105">
-      <textevent timeoffset="0" message="Target 106-115 % FTP. Hard" />
-    </SteadyState>
-    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Cooldown>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75" />
+    <SteadyState Duration="300" Power="0.75" />
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55" />
+    <SteadyState Duration="180" Power="0.55" />
+    <IntervalsT Repeat="4" OnDuration="300" OffDuration="150" OnPower="1.105" OffPower="0.55" />
+    <Cooldown Duration="450" PowerLow="0.65" PowerHigh="0.45" />
   </workout>
 </workout_file>

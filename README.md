@@ -31,4 +31,4 @@ Add `#l1`, `#l2` or `#l3` to open a level: `run/r-t1.html#l2`. For one drill: `i
 
 ## TrainingPeaks files
 
-`build.py` also writes a `.zwo` file for every bike workout and level to `docs/files/bike/`, plus one zip (`zwo.py`). They come from the same steps as the page. A range such as 91-100% becomes its midpoint with the range as a message, and an all-out effort becomes 150 % FTP. TrainingPeaks keeps its own copy after import: import a file again when the workout changes.
+`build.py` also writes a `.zwo` file for every bike workout and level to `docs/files/bike/`, plus one zip (`zwo.py`). They come from the same steps as the page. A range such as 91-100% becomes its midpoint and an all-out effort becomes 150 % FTP; the description gives the range and the cues. The files have no `<textevent>`, because TrainingPeaks shows it as code. Repeats become interval blocks, which also have a recovery after the last effort: the easy part after it is made shorter. TrainingPeaks keeps its own copy after import: import a file again when the workout changes.

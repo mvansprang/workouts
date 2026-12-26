@@ -11,8 +11,6 @@ Instructions: https://training.vsprang.nl/bike/c-e1.html#l3</description>
     <tag name="Advanced" />
   </tags>
   <workout>
-    <SteadyState Duration="7200" Power="0.66">
-      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy and steady. Your coach sets the time" />
-    </SteadyState>
+    <SteadyState Duration="7200" Power="0.66" />
   </workout>
 </workout_file>

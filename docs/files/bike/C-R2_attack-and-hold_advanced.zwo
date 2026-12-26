@@ -4,6 +4,8 @@
   <name>C-R2 Attack and hold (Advanced)</name>
   <description>One minute flat out to get away, then eight minutes to stay away.
 3 times, later 4 times. RPE 8–9.
+1 min: 135 % FTP. Attack
+8 min: 96–100 % FTP. Hold the gap
 Instructions: https://training.vsprang.nl/bike/c-r2.html#l3</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,45 +13,18 @@ Instructions: https://training.vsprang.nl/bike/c-r2.html#l3</description>
     <tag name="Advanced" />
   </tags>
   <workout>
-    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
-      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
-    </Warmup>
-    <SteadyState Duration="300" Power="0.75">
-      <textevent timeoffset="0" message="Steady endurance" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55">
-      <textevent timeoffset="0" message="Target 105-110 % FTP. Opener: smooth, not all-out" />
-      <textevent timeoffset="60" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="180" Power="0.55">
-      <textevent timeoffset="0" message="Easy, get ready" />
-    </SteadyState>
-    <SteadyState Duration="60" Power="1.35">
-      <textevent timeoffset="0" message="Attack" />
-    </SteadyState>
-    <SteadyState Duration="480" Power="0.98">
-      <textevent timeoffset="0" message="Target 96-100 % FTP. Hold the gap" />
-    </SteadyState>
-    <SteadyState Duration="360" Power="0.55">
-      <textevent timeoffset="0" message="Easy" />
-    </SteadyState>
-    <SteadyState Duration="60" Power="1.35">
-      <textevent timeoffset="0" message="Attack" />
-    </SteadyState>
-    <SteadyState Duration="480" Power="0.98">
-      <textevent timeoffset="0" message="Target 96-100 % FTP. Hold the gap" />
-    </SteadyState>
-    <SteadyState Duration="360" Power="0.55">
-      <textevent timeoffset="0" message="Easy" />
-    </SteadyState>
-    <SteadyState Duration="60" Power="1.35">
-      <textevent timeoffset="0" message="Attack" />
-    </SteadyState>
-    <SteadyState Duration="480" Power="0.98">
-      <textevent timeoffset="0" message="Target 96-100 % FTP. Hold the gap" />
-    </SteadyState>
-    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Cooldown>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75" />
+    <SteadyState Duration="300" Power="0.75" />
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55" />
+    <SteadyState Duration="180" Power="0.55" />
+    <SteadyState Duration="60" Power="1.35" />
+    <SteadyState Duration="480" Power="0.98" />
+    <SteadyState Duration="360" Power="0.55" />
+    <SteadyState Duration="60" Power="1.35" />
+    <SteadyState Duration="480" Power="0.98" />
+    <SteadyState Duration="360" Power="0.55" />
+    <SteadyState Duration="60" Power="1.35" />
+    <SteadyState Duration="480" Power="0.98" />
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45" />
   </workout>
 </workout_file>

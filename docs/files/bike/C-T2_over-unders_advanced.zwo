@@ -4,6 +4,8 @@
   <name>C-T2 Over-unders (Advanced)</name>
   <description>Threshold blocks that keep switching between just above and just below your limit.
 3 × 12 min. RPE 7–8.
+1 min: 108 % FTP. Over
+3 min: 95 % FTP. Under
 Instructions: https://training.vsprang.nl/bike/c-t2.html#l3</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,51 +13,15 @@ Instructions: https://training.vsprang.nl/bike/c-t2.html#l3</description>
     <tag name="Advanced" />
   </tags>
   <workout>
-    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
-      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
-    </Warmup>
-    <SteadyState Duration="300" Power="0.75">
-      <textevent timeoffset="0" message="Steady endurance" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1" OffPower="0.55">
-      <textevent timeoffset="0" message="Opener: smooth, not all-out" />
-      <textevent timeoffset="60" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="180" Power="0.55">
-      <textevent timeoffset="0" message="Easy, get ready" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="60" OffDuration="180" OnPower="1.08" OffPower="0.95">
-      <textevent timeoffset="0" message="Over" />
-      <textevent timeoffset="60" message="Under" />
-      <textevent timeoffset="240" message="Over" />
-      <textevent timeoffset="300" message="Under" />
-      <textevent timeoffset="480" message="Over" />
-      <textevent timeoffset="540" message="Under" />
-    </IntervalsT>
-    <SteadyState Duration="300" Power="0.55">
-      <textevent timeoffset="0" message="Easy between blocks" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="60" OffDuration="180" OnPower="1.08" OffPower="0.95">
-      <textevent timeoffset="0" message="Over" />
-      <textevent timeoffset="60" message="Under" />
-      <textevent timeoffset="240" message="Over" />
-      <textevent timeoffset="300" message="Under" />
-      <textevent timeoffset="480" message="Over" />
-      <textevent timeoffset="540" message="Under" />
-    </IntervalsT>
-    <SteadyState Duration="300" Power="0.55">
-      <textevent timeoffset="0" message="Easy between blocks" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="60" OffDuration="180" OnPower="1.08" OffPower="0.95">
-      <textevent timeoffset="0" message="Over" />
-      <textevent timeoffset="60" message="Under" />
-      <textevent timeoffset="240" message="Over" />
-      <textevent timeoffset="300" message="Under" />
-      <textevent timeoffset="480" message="Over" />
-      <textevent timeoffset="540" message="Under" />
-    </IntervalsT>
-    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Cooldown>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75" />
+    <SteadyState Duration="300" Power="0.75" />
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1" OffPower="0.55" />
+    <SteadyState Duration="180" Power="0.55" />
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="180" OnPower="1.08" OffPower="0.95" />
+    <SteadyState Duration="300" Power="0.55" />
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="180" OnPower="1.08" OffPower="0.95" />
+    <SteadyState Duration="300" Power="0.55" />
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="180" OnPower="1.08" OffPower="0.95" />
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45" />
   </workout>
 </workout_file>

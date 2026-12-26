@@ -4,6 +4,11 @@
   <name>C-B6 Beach race simulation (Intermediate)</name>
   <description>A whole beach race in one block.
 33 min. RPE 9.
+4 min: 112 % FTP. Start
+11 min: 93 % FTP. On the beach
+1 min: 135 % FTP. Beach exit
+13 min: 97 % FTP. On the beach
+3 min: 100 % FTP. To the finish
 Instructions: https://training.vsprang.nl/bike/c-b6.html#l2</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,39 +16,16 @@ Instructions: https://training.vsprang.nl/bike/c-b6.html#l2</description>
     <tag name="Intermediate" />
   </tags>
   <workout>
-    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75">
-      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
-    </Warmup>
-    <SteadyState Duration="300" Power="0.75">
-      <textevent timeoffset="0" message="Steady endurance" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55">
-      <textevent timeoffset="0" message="Target 105-110 % FTP. Opener: smooth, not all-out" />
-      <textevent timeoffset="60" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="180" Power="0.55">
-      <textevent timeoffset="0" message="Easy, get ready" />
-    </SteadyState>
-    <SteadyState Duration="240" Power="1.12">
-      <textevent timeoffset="0" message="Start" />
-    </SteadyState>
-    <SteadyState Duration="660" Power="0.93">
-      <textevent timeoffset="0" message="On the beach" />
-    </SteadyState>
-    <SteadyState Duration="60" Power="1.35">
-      <textevent timeoffset="0" message="Beach exit" />
-    </SteadyState>
-    <SteadyState Duration="780" Power="0.97">
-      <textevent timeoffset="0" message="On the beach" />
-    </SteadyState>
-    <SteadyState Duration="60" Power="1.35">
-      <textevent timeoffset="0" message="Beach exit" />
-    </SteadyState>
-    <SteadyState Duration="180" Power="1">
-      <textevent timeoffset="0" message="To the finish" />
-    </SteadyState>
-    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Cooldown>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.75" />
+    <SteadyState Duration="300" Power="0.75" />
+    <IntervalsT Repeat="3" OnDuration="60" OffDuration="60" OnPower="1.075" OffPower="0.55" />
+    <SteadyState Duration="180" Power="0.55" />
+    <SteadyState Duration="240" Power="1.12" />
+    <SteadyState Duration="660" Power="0.93" />
+    <SteadyState Duration="60" Power="1.35" />
+    <SteadyState Duration="780" Power="0.97" />
+    <SteadyState Duration="60" Power="1.35" />
+    <SteadyState Duration="180" Power="1" />
+    <Cooldown Duration="600" PowerLow="0.65" PowerHigh="0.45" />
   </workout>
 </workout_file>

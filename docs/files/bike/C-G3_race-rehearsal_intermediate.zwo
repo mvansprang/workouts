@@ -4,6 +4,7 @@
   <name>C-G3 Race rehearsal (Intermediate)</name>
   <description>A long gravel ride with race food, race bike and race pressure.
 About 3 h, with 2 × 30 min. Easy, with blocks at RPE 5–6.
+30 min: 78–88 % FTP. Race effort
 Instructions: https://training.vsprang.nl/bike/c-g3.html#l2</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,20 +12,9 @@ Instructions: https://training.vsprang.nl/bike/c-g3.html#l2</description>
     <tag name="Intermediate" />
   </tags>
   <workout>
-    <SteadyState Duration="3600" Power="0.66">
-      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy, on gravel" />
-    </SteadyState>
-    <SteadyState Duration="1800" Power="0.83">
-      <textevent timeoffset="0" message="Target 78-88 % FTP. Race effort" />
-    </SteadyState>
-    <SteadyState Duration="900" Power="0.66">
-      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy" />
-    </SteadyState>
-    <SteadyState Duration="1800" Power="0.83">
-      <textevent timeoffset="0" message="Target 78-88 % FTP. Race effort" />
-    </SteadyState>
-    <SteadyState Duration="2700" Power="0.66">
-      <textevent timeoffset="0" message="Target 60-72 % FTP. Easy" />
-    </SteadyState>
+    <SteadyState Duration="3600" Power="0.66" />
+    <IntervalsT Repeat="1" OnDuration="1800" OffDuration="900" OnPower="0.83" OffPower="0.66" />
+    <SteadyState Duration="1800" Power="0.83" />
+    <SteadyState Duration="2700" Power="0.66" />
   </workout>
 </workout_file>

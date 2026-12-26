@@ -4,6 +4,7 @@
   <name>C-S2 Short sprints (Beginner)</name>
   <description>Very short sprints with full recovery.
 4 × 8 s, later 6 × 8 s. RPE 10, fully rested.
+8 s: all-out, harder than the target shown (ERG mode off). Sprint, with a relaxed build-up
 Instructions: https://training.vsprang.nl/bike/c-s2.html#l1</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,29 +12,10 @@ Instructions: https://training.vsprang.nl/bike/c-s2.html#l1</description>
     <tag name="Beginner" />
   </tags>
   <workout>
-    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.7">
-      <textevent timeoffset="0" message="Easy spin, building. Cadence 85-95" />
-    </Warmup>
-    <IntervalsT Repeat="2" OnDuration="60" OffDuration="60" OnPower="0.95" OffPower="0.55">
-      <textevent timeoffset="0" message="Opener: smooth, not all-out" />
-      <textevent timeoffset="60" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="120" Power="0.55">
-      <textevent timeoffset="0" message="Easy, get ready" />
-    </SteadyState>
-    <IntervalsT Repeat="3" OnDuration="8" OffDuration="240" OnPower="1.5" OffPower="0.55">
-      <textevent timeoffset="0" message="ALL-OUT, ERG mode off. Sprint, with a relaxed build-up" />
-      <textevent timeoffset="8" message="Easy" />
-      <textevent timeoffset="248" message="ALL-OUT, ERG mode off. Sprint, with a relaxed build-up" />
-      <textevent timeoffset="256" message="Easy" />
-      <textevent timeoffset="496" message="ALL-OUT, ERG mode off. Sprint, with a relaxed build-up" />
-      <textevent timeoffset="504" message="Easy" />
-    </IntervalsT>
-    <SteadyState Duration="8" Power="1.5">
-      <textevent timeoffset="0" message="ALL-OUT, ERG mode off. Sprint, with a relaxed build-up" />
-    </SteadyState>
-    <Cooldown Duration="480" PowerLow="0.6" PowerHigh="0.45">
-      <textevent timeoffset="0" message="Easy spin" />
-    </Cooldown>
+    <Warmup Duration="600" PowerLow="0.5" PowerHigh="0.7" />
+    <IntervalsT Repeat="2" OnDuration="60" OffDuration="60" OnPower="0.95" OffPower="0.55" />
+    <SteadyState Duration="120" Power="0.55" />
+    <IntervalsT Repeat="4" OnDuration="8" OffDuration="240" OnPower="1.5" OffPower="0.55" />
+    <Cooldown Duration="300" PowerLow="0.6" PowerHigh="0.45" />
   </workout>
 </workout_file>

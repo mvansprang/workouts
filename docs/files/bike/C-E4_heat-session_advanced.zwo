@@ -4,6 +4,7 @@
   <name>C-E4 Heat session (Advanced)</name>
   <description>An easy ride in a warm room or with extra clothing.
 50 to 60 min. RPE 3–4.
+50 min: RPE 3–4. Easy, in a warm room or with extra clothing. Go by feel, not power
 Instructions: https://training.vsprang.nl/bike/c-e4.html#l3</description>
   <sportType>bike</sportType>
   <tags>
@@ -11,8 +12,6 @@ Instructions: https://training.vsprang.nl/bike/c-e4.html#l3</description>
     <tag name="Advanced" />
   </tags>
   <workout>
-    <SteadyState Duration="3000" Power="0.55">
-      <textevent timeoffset="0" message="RPE 3-4. Easy, in a warm room or with extra clothing. Go by feel, not power" />
-    </SteadyState>
+    <SteadyState Duration="3000" Power="0.55" />
   </workout>
 </workout_file>
