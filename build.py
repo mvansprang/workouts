@@ -23,14 +23,16 @@ GROUPS = {
     "run": ["Threshold", "VO2max", "Speed", "Run off the bike"],
     "swim": ["Threshold (CSS)", "Fast (VO2max and sprint)", "Endurance and technique"],
     "strength": [f"{p} / {g}" for p in ("Triathlon", "Cycling") for g in (
-        "Foundation (weeks 1–4)", "Base strength (weeks 5–10)", "Max strength (weeks 11–18)",
-        "Strength and power (weeks 19–26)", "Race season (once a week)")],
+        "Beginner (weeks 1–6)", "Intermediate (weeks 7–14)", "Advanced (week 15 onward)", "Race season (once a week)")],
 }
 # Pages that moved: old address -> new address. Links in TrainingPeaks keep working.
 MOVED = {
-    "c-t2.html": "bike/c-t2.html", "r-t1.html": "run/r-t1.html", "str-0a.html": "strength/str-0a.html",
+    "c-t2.html": "bike/c-t2.html", "r-t1.html": "run/r-t1.html", "str-0a.html": "strength/str-1a.html",
     "swim-drills.html": "instructions/swim/swim-drills.html", "plyometrics.html": "instructions/strength/plyometrics.html",
     "instructions/strength/plyometrics-guide.html": "instructions/strength/plyometrics.html",
+    # the four strength phases became three levels
+    "strength/str-0a.html": "strength/str-1a.html", "strength/str-0b.html": "strength/str-1b.html",
+    "strength/cyc-0a.html": "strength/cyc-1a.html", "strength/cyc-0b.html": "strength/cyc-1b.html",
 }
 ANCHORS = {
     "ftp": ("Your FTP in watts", "numeric", "e.g. 220", "FTP"),
@@ -49,8 +51,9 @@ def read(path):
 
 
 def load_cues():
+    """exercise -> [cue, page in instructions/strength]"""
     rows = (CONTENT / "shared" / "cues.txt").read_text(encoding="utf-8").strip().splitlines()
-    return dict([c.strip() for c in r.split("|", 1)] for r in rows)
+    return {n: rest for n, *rest in ([c.strip() for c in r.split("|")] for r in rows)}
 
 
 def secs(t):
@@ -333,9 +336,11 @@ def workout_page(w, cues):
                          f'Download for TrainingPeaks</a></p><p>{esc(v["name"])}, .zwo file. In TrainingPeaks, open the Workout Library, '
                          f'click ⋮ next to a folder and choose Import Workout. The targets follow your FTP there.</p></div>')
     else:
-        b.append(f'<h2>What to do</h2><p>{esc(rule)}</p><ol class="ex">')
-        for name, dose, *cue in ex:
-            b.append(f'<li><b class="n">{esc(name)}</b><b class="d">{esc(dose)}</b><span>{esc(cue[0] if cue else cues[name])}</span></li>')
+        b.append(f'<h2>What to do</h2><p>{esc(rule)} Tap an exercise to see how it works.</p><ol class="ex">')
+        for name, dose, *own in ex:
+            cue, page = cues[name]
+            b.append(f'<li><b class="n"><a href="../instructions/strength/{page}.html">{esc(name)}</a></b><b class="d">{esc(dose)}</b>'
+                     f'<span>{esc(own[0] if own else cue)}</span></li>')
         b.append("</ol>")
     b.append('<div class="cols">')
     for t, lines in w["text"]:
@@ -473,7 +478,8 @@ def card(w):
     else:
         pic = f'<span class="count"><b>{len(w["exercises"][1])}</b> exercises</span>'
         size = w["time"]
-        w = w | {"summary": "With " + ", ".join(e[0].split(",")[0].lower() for e in w["exercises"][1][1:5]) + " and more."}
+        w = w | {"summary": "With " + ", ".join(e[0].split(",")[0].lower() for e in w["exercises"][1][:4])
+                 + (" and more." if len(w["exercises"][1]) > 4 else ".")}
         w["summary"] = re.sub(r"\b(romanian|bulgarian|copenhagen|pallof)", lambda m: m[1].capitalize(), w["summary"])
     keys = " ".join(v["keys"] for v in w["levels"]).split()
     levels = "".join(f"<i>{n}</i>" for k, n in (("l1", "Beginner"), ("l2", "Intermediate"), ("l3", "Advanced")) if k in keys)
@@ -557,6 +563,9 @@ def main():
                 write(f'{folder}/{i["slug"]}.html', item_page(w, items, n))
         else:
             write(f'{folder}/{w["slug"]}.html', library_page(w))
+    for name, (_, page) in cues.items():
+        if not (OUT / f"instructions/strength/{page}.html").exists():
+            raise ValueError(f"cues.txt: no instruction page for {name}")
     for s in SPORTS:
         write(f"{s}/index.html", sport_page(s, [w for w in works if w["sport"] == s], [w for w in libs if w["sport"] == s]))
     write("index.html", home_page(works, libs))

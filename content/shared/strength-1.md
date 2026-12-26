@@ -1,7 +1,7 @@
 ## How it should feel
-- You could do 2 to 3 more reps at the end of every set.
-- Landings are quiet and stable.
-- All sets at the top number of reps, with 2 left over? Add a little weight next time.
+- You could do 3 to 4 more reps at the end of every set.
+- All sets done and still 4 left? Add a little weight next time.
+- Some muscle soreness in the first weeks is normal.
 
 ## If it goes wrong
 - Technique slipping? Use less weight or do fewer reps.

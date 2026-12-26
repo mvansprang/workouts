@@ -1,21 +1,19 @@
 id: STR-3A
-title: Strength and power A
+title: Heavy strength: advanced
 sport: strength
-group: Triathlon / Strength and power (weeks 19–26)
-summary: Your heaviest weights, plus explosive jumps.
+group: Triathlon / Advanced (week 15 onward)
+summary: Your heaviest weights, with few reps.
 effort: 1–2 reps left in every set
-time: 50 min
+time: 50–55 min
 
-## Exercises: Rest 2–3 min on the heavy lifts and between hard jumps.
-Mini-hurdle hops | 4 × 5
-Single-leg hops in place | 3 × 8 per leg
+## Exercises: Warm up for 5 min, then do 2–3 lighter sets of each heavy lift. Rest 2–3 min on the heavy lifts and 60–90 s on the rest. Go up fast, come down with control.
 Heavy back squat | 4 × 3–5
-Jump squat | 3 × 5
+Heavy trap-bar deadlift | 3 × 3–5
+Heavy Bulgarian split squat | 2 × 5 per leg
 Heavy single-leg calf raise | 3 × 6–8 per leg
-Weighted pull-up | 3 × 4–6
-Heavy Pallof press | 3 × 8 per side
+Weighted pull-up | 2 × 4–6
 
 @strength-3
 
 ## Why you do this
-You combine your heaviest lifts with fast jumps, to use your strength quickly.
+Heavy lifting has the best evidence of all strength work for running and cycling more economically. That is why most of this session goes to two heavy lifts.
