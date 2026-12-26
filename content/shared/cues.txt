@@ -2,6 +2,7 @@ Landing drill | Drop quickly into a quiet, balanced landing. Hold for 2 s. | lan
 Pogo hops | Small, quick hops with stiff ankles. | pogo-hops
 Faster pogo hops | Quicker and higher, with stiff ankles. | pogo-hops
 A-skip | A running drill. Find a steady rhythm. | a-skip
+Squat jump with a held landing | Pause in a half squat, jump straight up and hold the landing for 2 s. | squat-jump
 Countermovement jump | Dip and jump, land softly. Recover fully between sets. | countermovement-jump
 Lateral bound, hold the landing | Jump sideways and land on one leg. Hold for 2 s. | lateral-bound
 Mini-hurdle hops | Spend as little time on the ground as you can. | hurdle-hops
@@ -38,6 +39,7 @@ Straight-arm band pulldown | Keep your arms long, like the pull in swimming. | s
 Push-up | One straight line. Put your hands on a bench if you need to. | push-up
 Half-kneeling press | Ribs down, don't arch your back. | half-kneeling-press
 Dead bug | Keep your lower back on the floor. | dead-bug
+Dead bug with a weight | Hold a light weight. Keep your lower back on the floor. | dead-bug
 Side plank | Straight line from head to feet. Keep breathing. | side-plank
 Pallof press | Resist the rotation. | pallof-press
 Farmer's carry | Walk tall with a weight in each hand. | farmers-carry

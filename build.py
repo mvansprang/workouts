@@ -23,7 +23,8 @@ GROUPS = {
     "run": ["Threshold", "VO2max", "Speed", "Run off the bike"],
     "swim": ["Threshold (CSS)", "Fast (VO2max and sprint)", "Endurance and technique"],
     "strength": [f"{p} / {g}" for p in ("Triathlon", "Cycling") for g in (
-        "Beginner (weeks 1–6)", "Intermediate (weeks 7–14)", "Advanced (week 15 onward)", "Race season (once a week)")],
+        "Beginner (weeks 1–6)", "Intermediate (weeks 7–14)", "Advanced (week 15 onward)", "Race season (once a week)")]
+        + ["Cycling / Short sessions at home or in the gym"],
 }
 # Pages that moved: old address -> new address. Links in TrainingPeaks keep working.
 MOVED = {

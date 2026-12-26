@@ -25,7 +25,7 @@ Add `#l1`, `#l2` or `#l3` to open a level: `run/r-t1.html#l2`. For one drill: `i
 - Distances: `400mtr`.
 - Swim rows: `6 × 100 m | note | target`, with target `CSS`, `CSS +3..5`, `CSS -3..-6` or words.
 - Strength rows: `exercise | sets`. The cue and the link to the instruction page come from `content/shared/cues.txt` (`exercise | cue | page`).
-- Strength levels: 1 beginner, 2 intermediate, 3 advanced. For triathlon, A is heavy strength and B is plyometrics; for cycling, A and B are both strength.
+- Strength levels: 1 beginner, 2 intermediate, 3 advanced. For triathlon, A is heavy strength and B is plyometrics; for cycling, A and B are both strength. `cyc-p1` to `cyc-p3` are short jump sessions for cyclists and `cyc-t` is trunk and upper body.
 - Instruction pages have `kind: library` and `### anchor | name | dose`, then text, `- ` points and `Video: [name](https://...)`.
 - With `pages: yes` every `###` item gets its own page and a card with a drawing from `drawings.py`.
   An item can have `#### ` sections with `- ` points or `1. ` steps.
