@@ -274,6 +274,20 @@ DRILLS |= {
     "farmers-carry": floor(held(bell, 180, (24, 2), (-20, -44, 60), DOWN, foot=(170, FLAT), both=True, on=("arms",)), arrow("M214 100H254", (260, 100), 0)),
 }
 
+DRILLS |= {
+    "box-jump": floor(block(196, 118, 84, 30), person(62, HALF, HALF, 38, ((-70, -55), (-60, -45)), old=True), hop(104, 186, 38, 116),
+                      person(232, QUARTER, QUARTER, 32, ((50, 80), (40, 70)), lift=30, on="legs")),
+    "skip-for-height": floor(person(80, (-12, -30), (62, -15), 4, ((45, 100), (-45, 10)), old=True), arrow("M136 118V74", (136, 68), -90),
+                             person(200, (90, -4), (-8, -12), 3, ((-45, 10), (120, 165)), lift=24, on="legs")),
+    "double-leg-bounds": floor(person(48, HALF, HALF, 38, ((-70, -55), (-60, -45)), old=True), hop(80, 140, 24, 140),
+                               person(160, (40, -30), (34, -36), 22, ((110, 130), (100, 120)), lift=24, on="legs"), hop(190, 238, 24, 140),
+                               person(268, QUARTER, QUARTER, 30, ((40, 70), (30, 60)), old=True)),
+    "alternating-pogo-hops": floor(person(100, (3, -3), (16, -34), 0, SWING, old=True), hop(132, 184, 14, 132), hop(184, 132, 14, 146),
+                                   person(222, (3, -3), (16, -34), 0, ((-40, 5), (45, 100)), lift=8, on="near")),
+    "single-leg-forward-hop": floor(person(80, (30, -24), (14, -80), 14, BACK, old=True), hop(112, 186, 26, 138),
+                                    person(212, (48, -26), (22, -66), 26, ((50, 75), (-40, -20)), on="near"), label(276, 60, "hold 2 s")),
+}
+
 
 def drawing(name):
     return f'<svg class="draw" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{DRILLS[name]}</svg>'
