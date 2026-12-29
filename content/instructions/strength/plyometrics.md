@@ -9,6 +9,7 @@ summary: Eighteen jumps and hops, each with a drawing, step-by-step instructions
 - Warm up first: 5–10 min of easy movement, then a few squats, calf raises and small hops.
 - Do these fresh: before strength work, never after a hard run.
 - Choose a flat, firm surface with some give, such as a gym floor, track or short grass. Wear running shoes.
+- You need no equipment for most exercises. At every level, those come first. The last ones use a rope, low hurdles, or a box or step.
 - Rest 1–2 min between sets, and 48–72 h between plyometric sessions.
 - Start with level 1. Move up only when your landings are quiet and stable and your coach agrees.
 - Stop the set when you get slower, louder or wobbly. Tired jumps don't count.
@@ -49,23 +50,6 @@ Small, fast hops that teach your ankles to work like a spring.
 #### Make it easier or harder
 - Easier: hold on to a wall or rack, or do sets of 5.
 - Harder: go from 10 to 15 hops, then hop a little higher with the same quick contact.
-
-### jump-rope | Jump rope or line hops | 3 × 20 s
-Light, regular contacts that build rhythm and get your calves and feet used to hopping.
-#### How to do it
-1. Stand tall with your elbows close to your sides.
-2. Turn the rope from your wrists, not from your shoulders.
-3. Hop just high enough for the rope to pass.
-4. Land softly on the front of your feet and go straight into the next hop.
-#### Focus on
-- An even rhythm that you can hear.
-- Relaxed shoulders and calm breathing.
-#### Common mistakes
-- Jumping too high or adding a double bounce: stay low and keep the rhythm simple.
-- Looking at your feet: look straight ahead.
-#### Make it easier or harder
-- Easier: leave the rope out and hop over a line on the floor.
-- Harder: switch from foot to foot, as if you are running on the spot.
 
 ### a-skip | A-skip | 2 × 15 m
 A running drill for a good knee lift, a tall posture and an active foot.
@@ -118,8 +102,25 @@ Build power from a standstill and practise a controlled landing.
 - Easier: start less deep and jump lower.
 - Harder: jump higher, as long as the landing stays quiet.
 
+### jump-rope | Jump rope or line hops | 3 × 20 s
+Light, regular contacts that build rhythm and get your calves and feet used to hopping. Needs a rope, or just a line on the floor.
+#### How to do it
+1. Stand tall with your elbows close to your sides.
+2. Turn the rope from your wrists, not from your shoulders.
+3. Hop just high enough for the rope to pass.
+4. Land softly on the front of your feet and go straight into the next hop.
+#### Focus on
+- An even rhythm that you can hear.
+- Relaxed shoulders and calm breathing.
+#### Common mistakes
+- Jumping too high or adding a double bounce: stay low and keep the rhythm simple.
+- Looking at your feet: look straight ahead.
+#### Make it easier or harder
+- Easier: leave the rope out and hop over a line on the floor.
+- Harder: switch from foot to foot, as if you are running on the spot.
+
 ### box-jump | Box jump | 3 × 5
-A full jump with a softer landing, because you land on a box.
+A full jump with a softer landing, because you land on a box. Needs a stable box or step.
 #### How to do it
 1. Stand about one foot length from a stable box of 20–40 cm, with your feet hip-width apart.
 2. Dip quickly while your arms swing back.
@@ -259,23 +260,6 @@ A small hop forward on one leg. You learn to land in control before you do singl
 
 ## Level 3: fast and powerful
 
-### hurdle-hops | Mini-hurdle hops | 4 × 5
-Several jumps in a row with short, springy contacts.
-#### How to do it
-1. Place five low hurdles (about 15–30 cm) in a row, roughly 1 m apart.
-2. Stand tall in front of the first one and hop over it with both feet.
-3. Land on the front of your feet and take off again straight away.
-4. Hop over the whole row, then land softly and stop.
-#### Focus on
-- Spend as little time on the ground as you can.
-- Land with your feet under your hips and look ahead.
-#### Common mistakes
-- An extra hop between the hurdles: lower them or put them closer together.
-- Only pulling up your knees: jump with your whole body, not just your feet.
-#### Make it easier or harder
-- Easier: hop over lines or flat markers.
-- Harder: use slightly higher hurdles, if your contacts stay just as short.
-
 ### bounding | Bounding | 3 × 20 m
 Long, powerful running strides that train your push-off.
 #### How to do it
@@ -310,8 +294,25 @@ A strong spring in one leg, as in every running step.
 - Easier: hold on to a wall or rack, or do sets of 4.
 - Harder: hop forward, then hop further with the same quick contact.
 
+### hurdle-hops | Mini-hurdle hops | 4 × 5
+Several jumps in a row with short, springy contacts. Needs low hurdles, or lines on the floor.
+#### How to do it
+1. Place five low hurdles (about 15–30 cm) in a row, roughly 1 m apart.
+2. Stand tall in front of the first one and hop over it with both feet.
+3. Land on the front of your feet and take off again straight away.
+4. Hop over the whole row, then land softly and stop.
+#### Focus on
+- Spend as little time on the ground as you can.
+- Land with your feet under your hips and look ahead.
+#### Common mistakes
+- An extra hop between the hurdles: lower them or put them closer together.
+- Only pulling up your knees: jump with your whole body, not just your feet.
+#### Make it easier or harder
+- Easier: hop over lines or flat markers.
+- Harder: use slightly higher hurdles, if your contacts stay just as short.
+
 ### drop-jump | Drop jump | 3 × 5
-The most demanding exercise here. You turn a small drop straight into a fast, high jump.
+The most demanding exercise here. You turn a small drop straight into a fast, high jump. Needs a stable box or step.
 #### How to do it
 1. Stand on a stable box of 20–30 cm, with your feet hip-width apart.
 2. Step off with one foot. Don't jump off and don't lower yourself down.
